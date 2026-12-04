@@ -1,20 +1,32 @@
-// Офлайн-режим сайта «МирСтади · Экономика»: всё нужное хранится на устройстве после первого открытия.
-const CACHE = "mirstudy-econ-c5d956d442";
-const FILES = ["./", "assets/index-c2824091.css", "assets/index-c5d956d4.js", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "index.html", "manifest.webmanifest", "tg-web-app.js"];
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+const CACHE = "mirstudy-econ-3fa32a2b59cb";
+const FILES = ["index.html", "404.html", "assets/index-3fa32a2b.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js"];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) =>
+    cache.addAll(FILES.map((file) => new Request(file, { cache: "reload" })))
+  ).then(() => self.skipWaiting()));
 });
-self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("mirstudy-econ-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(caches.keys().then((keys) => Promise.all(
+    keys.filter((key) => key.startsWith("mirstudy-econ-") && key !== CACHE)
+      .map((key) => caches.delete(key))
+  )).then(() => self.clients.claim()));
 });
-self.addEventListener("fetch", (e) => {
-  const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
-  if (req.mode === "navigate") {
-    // страница: сначала сеть (чтобы получать обновления), без сети — из кэша
-    e.respondWith(fetch(req).then((r) => { const copy = r.clone(); caches.open(CACHE).then((c) => c.put("./", copy)); return r; })
-      .catch(() => caches.match("./").then((r) => r || caches.match("index.html"))));
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(fetch(request, { cache: "no-cache" }).catch(async () => {
+      const cache = await caches.open(CACHE);
+      return (await cache.match("index.html")) || Response.error();
+    }));
     return;
   }
-  e.respondWith(caches.match(req).then((hit) => hit || fetch(req)));
+
+  event.respondWith(caches.open(CACHE).then(async (cache) =>
+    (await cache.match(request)) || fetch(request)
+  ));
 });
