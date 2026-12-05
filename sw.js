@@ -1,5 +1,5 @@
-const CACHE = "mirstudy-econ-ed0088bbc750";
-const FILES = ["index.html", "404.html", "assets/index-ed0088bb.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js"];
+const CACHE = "mirstudy-econ-2529255dbf5f";
+const FILES = ["index.html", "404.html", "assets/index-2529255d.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) =>
