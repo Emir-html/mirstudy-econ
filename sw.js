@@ -1,4 +1,4 @@
-const CACHE = "mirstudy-econ-d11021412602";
+const CACHE = "mirstudy-econ-d11021412603";
 const FILES = ["index.html", "404.html", "assets/index-52e46d93.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
 
 self.addEventListener("install", (event) => {
