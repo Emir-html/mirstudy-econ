@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru" data-theme="light">
   <head>
-    <meta name="mirstudy-release" content="52e46d93d9f6">
+    <meta name="mirstudy-release" content="8744159bcd5d">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -1003,5 +1003,24 @@ html.mss-on .sidebar .logo>*,html.mss-on .topbar a.row>svg,html.mss-on .topbar a
 </script>
 <!--/splash-->
     <div id="root"></div>
+  <script>
+/* 2026-12-14 · D11–02. Independent diagnostic, no course state changes. */
+(function(){
+ function sync(){
+  const list=document.querySelector('#root .split-main .tblocks');
+  const title=list?.querySelector('#b3 .tb-title');
+  const link=document.getElementById('ms-re11-link');
+  if(!title||!/региональн/i.test(title.textContent)){link?.remove();return}
+  if(link&&link.nextElementSibling===list)return;
+  const a=link||document.createElement('a');
+  a.id='ms-re11-link';a.href='./re11-diagnostic.html';
+  a.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;padding:14px 18px;margin:12px 0 16px;border-radius:16px;background:#09665f;color:#fff;text-decoration:none;line-height:1.45;overflow-wrap:anywhere';
+  a.innerHTML='<strong>Модуль 0 · Диагностика РЭ</strong><span style="font-size:13px">11 класс · 180 мин · 100 баллов →</span>';
+  list.before(a);
+ }
+ const root=document.getElementById('root');
+ new MutationObserver(sync).observe(root,{childList:true,subtree:true,characterData:true});sync();
+})();
+</script>
   </body>
 </html>
