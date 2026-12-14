@@ -1,7 +1,71 @@
 <!doctype html>
 <html lang="ru" data-theme="light">
-  <head>
-    <meta name="mirstudy-release" content="d11021412604">
+  <head><script id="ms-release-notice">(function updateNotice(){
+ if(window.__msNotice)return;
+ window.__msNotice=true;
+ let waiting='',busy=false,later=false,approved=false;
+ function send(action){
+  return new Promise((ok,fail)=>{
+   const sw=navigator.serviceWorker?.controller;
+   if(!sw)return fail();
+   const c=new MessageChannel(),timer=setTimeout(fail,4000);
+   c.port1.onmessage=e=>{clearTimeout(timer);ok(e.data)};
+   sw.postMessage({msRelease:action,version:waiting},[c.port2]);
+  });
+ }
+ function paint(){
+  if(!waiting||later)return;
+  let bar=document.querySelector('.upd');
+  if(!bar){
+   window.dispatchEvent(new Event('ms:updated'));
+   return;
+  }
+  const action=bar.querySelector('button.btn');
+  if(!action||action.dataset.notice)return;
+  action.dataset.notice='1';
+  const b=bar.querySelector('b'),msg=bar.querySelector('.grow span');
+  if(b)b.textContent='Доступно обновление';
+  if(msg)msg.textContent='Тренажёр обновится после нажатия кнопки.';
+  action.textContent='Обновить сайт';
+  bar.style.flexWrap='wrap';bar.querySelector('.grow').style.flex='1 1 200px';action.style.marginLeft='auto';bar.style.maxWidth='calc(100vw - 28px)';
+  const postpone=bar.querySelector('[aria-label="Позже"]');
+  if(postpone){postpone.className='btn btn-sm btn-soft';postpone.textContent='Позже'}
+ }
+ async function check(){
+  try{
+   const r=await send('check');
+   if(r.waiting){if(waiting!==r.version)later=false;waiting=r.version;paint()}
+  }catch{}
+ }
+ document.addEventListener('click',async e=>{
+  const button=e.target.closest?.('.upd button');
+  if(!button||approved)return;
+  if(button.getAttribute('aria-label')==='Позже'){later=true;return}
+  if(!button.matches('.btn'))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(busy)return;
+  busy=true;
+  try{
+   const r=await send('accept');
+   if(r.waiting){waiting=r.version;throw Error()}
+   approved=true;
+   button.click(); // existing trainer flushes progress, then reloads
+  }catch{
+   busy=false;button.textContent='Повторить обновление';
+  }
+ },true);
+ function ready(){
+  new MutationObserver(()=>{if(waiting&&!later&&document.querySelector('.upd'))paint()}).observe(document.body,{subtree:true,childList:true});
+  check();setTimeout(check,1200);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+ navigator.serviceWorker?.addEventListener('controllerchange',check);
+ window.addEventListener('pageshow',check);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+ setInterval(()=>{if(!document.hidden)navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})},120000);
+}
+)();</script>
+    <meta name="mirstudy-release" content="d11021412605">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
