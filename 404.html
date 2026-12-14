@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru" data-theme="light">
   <head>
-    <meta name="mirstudy-release" content="d11021412603">
+    <meta name="mirstudy-release" content="d11021412604">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -1013,8 +1013,29 @@ html.mss-on .sidebar .logo>*,html.mss-on .topbar a.row>svg,html.mss-on .topbar a
   if(link&&link.nextElementSibling===list)return;
   const a=link||document.createElement('a');
   a.id='ms-re11-link';a.href='./re11-diagnostic.html';
-  a.style.cssText='display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;padding:14px 18px;margin:12px 0 16px;border-radius:16px;background:#09665f;color:#fff;text-decoration:none;line-height:1.45;overflow-wrap:anywhere';
-  a.innerHTML='<strong>Модуль 0 · Диагностика РЭ</strong><span style="font-size:13px">11 класс · 180 мин · 100 баллов · D11–02 →</span>';
+  a.className='card card-link row between wrap';
+  a.style.cssText='display:flex;gap:8px;margin:12px 0 16px;text-decoration:none;color:var(--text);border-inline-start:4px solid var(--teal)';
+  a.innerHTML='<span class="stack"><small class="kicker">ВсОШ · 11 класс</small><strong>Модуль 0 · Диагностика РЭ</strong><span class="muted">7 шагов подготовки · 180 минут на тур</span></span><span class="btn btn-soft btn-sm">Открыть →</span>';
+  a.onclick=function(e){
+   if(e.ctrlKey||e.metaKey||e.shiftKey||!window.HTMLDialogElement)return;
+   e.preventDefault();
+   const panel=document.createElement('dialog'),frame=document.createElement('iframe');
+   panel.setAttribute('aria-label','Модуль 0 и диагностика');
+   panel.style.cssText='width:min(1020px,100%);height:96vh; height:96dvh;max-height:100%;max-width:100%;border:1px solid var(--border);border-radius:var(--r-md);padding:0;margin:auto;background:var(--paper)';
+   frame.title='МирСтади · Модуль 0';frame.src=a.href;
+   frame.style.cssText='display:block;width:100%;height:100%;border:0';
+   let locked=true;
+   const receive=event=>{
+    if(event.source!==frame.contentWindow||event.origin!==location.origin)return;
+    if(event.data==='ms-re11-running')locked=true;
+    if(event.data==='ms-re11-idle')locked=false;
+    if(event.data==='ms-re11-close'&&!locked)panel.close();
+   };
+   window.addEventListener('message',receive);
+   panel.oncancel=ev=>{if(locked)ev.preventDefault()};
+   panel.onclose=()=>{window.removeEventListener('message',receive);panel.remove();a.focus()};
+   panel.append(frame);document.body.append(panel);panel.showModal()
+  };
   list.before(a);
  }
  const root=document.getElementById('root');
