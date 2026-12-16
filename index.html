@@ -236,9 +236,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="course171226-930e3831">
-    <meta name="mirstudy-revision" content="2026121705">
-    <meta name="mirstudy-release-note" content="Программа РЭ на главной, контрольная первой недели, новые задания КПВ и карточка результата.">
+    <meta name="mirstudy-release" content="topics171226-1fe4ef94">
+    <meta name="mirstudy-revision" content="2026121706">
+    <meta name="mirstudy-release-note" content="Единый план РЭ. Полные уроки в «Темах», оригиналы прошлых лет и повторение ошибок.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -2319,11 +2319,11 @@ html:root .main .mg-hub{animation:none!important}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-6dc5fc8e.js';
+ let file='index-525f1024.js';
  if(!approved && prior) {
    // No URL from local storage, the manifest or Telegram is ever executed.
    window.__msOffered={version:current,revision:Number(revision.content)};
-   const answer=saved==='answers171226-a7e44f6a';
+   const sameCourse=!saved||saved==='course171226-930e3831';const answer=saved==='answers171226-a7e44f6a';
    const rep=saved==='report171226-cc456ba3';
    const keys=saved==='keys161226-76e23837';
    const dstart=saved==='dstart161226-de3a119a';
@@ -2338,20 +2338,20 @@ html:root .main .mg-hub{animation:none!important}
    const older=saved==='glass161226-212f63e5';
    const earlier=saved==='notice161226-7124ab3d'||saved==='tg161226-56f7f72a';
    const oldVersion=earlier||older||intermediate||regional||review||academy||flow||aero||lens||silk||dstart||keys||rep||answer?saved:previous;
-   meta.content=oldVersion;
-   revision.content=earlier?(saved.startsWith('tg')?'2026121602':'2026121603'):older?'2026121604':intermediate?'2026121605':regional?'2026121606':review?'2026121607':academy?'2026121608':flow?'2026121609':aero?'2026121610':lens?'2026121611':silk?'2026121612':dstart?'2026121613':keys?'2026121614':rep?'2026121701':answer?'2026121702':'2026121703';
+   meta.content=sameCourse?"course171226-930e3831":oldVersion;
+   revision.content=sameCourse?'2026121705':earlier?(saved.startsWith('tg')?'2026121602':'2026121603'):older?'2026121604':intermediate?'2026121605':regional?'2026121606':review?'2026121607':academy?'2026121608':flow?'2026121609':aero?'2026121610':lens?'2026121611':silk?'2026121612':dstart?'2026121613':keys?'2026121614':rep?'2026121701':answer?'2026121702':'2026121703';
    if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk)document.getElementById('ms-silk').media='not all';if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens)document.getElementById('ms-lens').media='not all';if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero)document.getElementById('ms-aero').media='not all';if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow)document.getElementById('ms-flow').media='not all';if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy)document.getElementById('ms-academy').media='not all';if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy&&!review)document.getElementById('ms-glass').media='not all';
    if(!earlier&&oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy&&!review)document.getElementById(older?'ms-older-glass':intermediate?'ms-previous-glass':'ms-regional-glass').media='all';
-   file=earlier?'index-77c5332a.js':older?'index-338535b5.js':intermediate?'index-a726d3f0.js':regional?'index-687fbcc0.js':review?'index-b7b9fa57.js':academy?'index-26b7d83a.js':flow?'index-639ac9fc.js':aero?'index-d5c31bf3.js':lens?'index-7ae027df.js':silk?'index-d18959e8.js':dstart?'index-c375f790.js':keys?'index-9479bd51.js':rep?'index-0ad6e427.js':answer?'index-83071104.js':'index-ed38ae98.js';
+   file=sameCourse?'index-6dc5fc8e.js':earlier?'index-77c5332a.js':older?'index-338535b5.js':intermediate?'index-a726d3f0.js':regional?'index-687fbcc0.js':review?'index-b7b9fa57.js':academy?'index-26b7d83a.js':flow?'index-639ac9fc.js':aero?'index-d5c31bf3.js':lens?'index-7ae027df.js':silk?'index-d18959e8.js':dstart?'index-c375f790.js':keys?'index-9479bd51.js':rep?'index-0ad6e427.js':answer?'index-83071104.js':'index-ed38ae98.js';
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
- if(file==='index-6dc5fc8e.js'){
+ if(file==='index-525f1024.js'){
   const load=(href,type)=>{
     const l=document.createElement('link');l.rel=type==='fetch'?'preload':'modulepreload';
     if(type==='fetch')l.as='fetch';l.crossOrigin='anonymous';l.href='./assets/'+href;document.head.append(l)
   };
-  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-5647f671.js','module')
+  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-ffbfd1f1.js','module')
  }
  document.write('<script type="module" crossorigin src="./assets/'+file+'"><\/script>');
 })();
@@ -2740,7 +2740,7 @@ html:root .main .mg-hub{animation:none!important}
  }
 })();</script><script id="silk-animation">
 (function(){
- if(!['silk161226-91f30c2b','dstart161226-de3a119a','keys161226-76e23837','report171226-cc456ba3','answers171226-a7e44f6a','poster171226-44b70525','course171226-930e3831'].includes(document.querySelector('meta[name="mirstudy-release"]').content))return;
+ if(!['silk161226-91f30c2b','dstart161226-de3a119a','keys161226-76e23837','report171226-cc456ba3','answers171226-a7e44f6a','poster171226-44b70525','topics171226-1fe4ef94'].includes(document.querySelector('meta[name="mirstudy-release"]').content))return;
  const prior=window.__msBootMotion,reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  function show(){
   if(document.getElementById("ms-splash")||reduce()||!Element.prototype.animate)return;
@@ -3221,7 +3221,7 @@ html:root .main .mg-hub{animation:none!important}
  window.MSReference=show;
  window.__msBootMotion=()=>{
     try{
-     if(!['silk161226-91f30c2b','dstart161226-de3a119a','keys161226-76e23837','report171226-cc456ba3','answers171226-a7e44f6a','poster171226-44b70525','course171226-930e3831'].includes(document.querySelector('meta[name="mirstudy-release"]').content)||sessionStorage.getItem('ms:handoff-v1')||sessionStorage.getItem('econ:splash')||reduce())return prior?.();
+     if(!['silk161226-91f30c2b','dstart161226-de3a119a','keys161226-76e23837','report171226-cc456ba3','answers171226-a7e44f6a','poster171226-44b70525','topics171226-1fe4ef94'].includes(document.querySelector('meta[name="mirstudy-release"]').content)||sessionStorage.getItem('ms:handoff-v1')||sessionStorage.getItem('econ:splash')||reduce())return prior?.();
      sessionStorage.setItem('econ:splash','1')
     }catch{return prior?.()}
     show()
@@ -3478,6 +3478,36 @@ html:root .main .mg-hub{animation:none!important}
 .ms-track-home progress{accent-color:var(--rh);height:7px;width:100%}
 .ms-road>div>.rh-box:first-child{background:linear-gradient(130deg,color-mix(in srgb,var(--rh) 10%,var(--surface)),var(--surface) 72%)}
 .ms-track-home .rh-btn.primary{flex:1 1 180px}
+</style>
+<style id="ms-unified">.rh.ms-guide,.rh .ms-unit,.ms-itinerary,.rh .ms-slide{box-sizing:border-box}
+.rh.ms-guide{display:grid;gap:7px;margin:10px 0 22px;padding:12px 17px 17px;background:color-mix(in srgb,var(--rh) 5%,var(--surface));border-radius:20px;border:1px solid color-mix(in srgb,var(--rh) 18%,transparent);line-height:1.55}
+.ms-guide .rh-row,.ms-integrated .rh-row{justify-content:space-between}
+.ms-guide .rh-btn,.ms-track-home .ms-itinerary .rh-btn{padding:4px 0;font-size:14px;min-height:36px}
+.ms-itinerary{display:flex;gap:2px 18px;flex-wrap:wrap}
+.ms-road .ms-unit{display:grid;grid-template-columns:32px minmax(0,1fr) 12px;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid color-mix(in srgb,currentColor 10%,transparent)}
+.ms-road .ms-inner{padding:3px;text-align:left;display:block;font-size:inherit;color:inherit}
+.ms-unit-name{display:block;font-size:15px;line-height:1.45;margin:4px 0}
+.ms-unit.ms-ok .ms-tick,.ms-unit .ms-tail,.ms-unit .ms-mark,.ms-unit.ms-ok b{color:var(--rh)}
+.ms-unit .ms-mark{width:36px;height:40px;padding:0;min-width:0;font-size:20px}
+.ms-tick,.ms-tail{text-align:center;font-size:21px}
+.ms-road .rh-list.ms-active{box-shadow:inset 0 0 0 1px var(--rh)}
+#rh-drill{scroll-margin-top:115px;min-width:0}
+#rh-drill .rh-tabs{display:flex;flex-flow:row wrap;gap:5px;border-radius:20px}
+#rh-drill .rh-tabs .rh-btn{flex:1 1 auto;padding:7px 10px;min-height:40px;width:auto;font-size:13px;white-space:normal}
+#rh-drill .rh-answer.ms-correct{border-left:3px solid #45c79c;background:color-mix(in srgb,#35c193 10%,var(--surface))}
+#rh-drill .rh-answer.ms-miss{border-left:3px solid #ea8179;background:color-mix(in srgb,#e16a61 8%,var(--surface))}
+#rh-drill textarea.rh-input{resize:vertical;min-height:135px}
+#rh-drill .ms-crop{width:100%;overflow:auto;overscroll-behavior-x:contain;border-radius:13px;background:white;margin:10px auto 2px}
+#rh-drill .ms-slide{background:white;cursor:zoom-in;display:block;border:0;padding:7px 0;width:100%;margin:0;min-height:0;max-width:none}
+#rh-drill .ms-slide.ms-large{width:max(780px,140%);cursor:zoom-out}
+#rh-drill .ms-slide span{display:block;position:relative;overflow:hidden;height:0;width:100%}
+#rh-drill .ms-slide img{display:block;position:absolute;top:0;left:0;width:100%;height:auto;max-height:none;max-width:none;filter:none;border:0;border-radius:0;margin:0;padding:0}
+#rh-drill .rh-box,#rh-drill .rh-box>div{min-width:0;overflow-wrap:anywhere}
+#rh-drill .rh-answer p,.rh.ms-guide b,.ms-inner .rh-muted{font-size:15px;line-height:1.5}
+#rh-drill .rh-box .rh-stack:has(.rh-opt.ms-short){display:flex;flex-wrap:wrap;gap:6px}
+#rh-drill .rh-opt.ms-short{flex:1 1 43px;justify-content:center;display:flex;min-width:40px;min-height:44px;padding:5px}
+#rh-drill .rh-opt.ms-short .rh-no{margin:0}
+
 </style>
 </head>
   <body>
