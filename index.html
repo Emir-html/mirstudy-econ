@@ -4,6 +4,21 @@
  if(window.__msNotice)return;
  window.__msNotice=true;
  let waiting='',busy=false,later=false,approved=false;
+ let probing=false,lastProbe=-Infinity,retryTimer=0,retries=0;
+ // Telegram may activate the Mini App without changing document.visibilityState.
+ async function probe(){
+  if(document.hidden||approved||busy||probing)return;
+  probing=true;
+  try{
+   await check();
+   if(performance.now()-lastProbe<4000||!navigator.onLine)return;
+   const reg=await navigator.serviceWorker?.getRegistration();
+   if(!reg||reg.installing)return;
+   lastProbe=performance.now();
+   await reg.update();
+  }catch{}finally{probing=false}
+ }
+ function resume(){void probe()}
  function send(action){
   return new Promise((ok,fail)=>{
    const sw=navigator.serviceWorker?.controller;
@@ -14,12 +29,18 @@
   });
  }
  function paint(){
-  if(!waiting||later)return;
+  if(!waiting||later||approved)return;
   let bar=document.querySelector('.upd');
   if(!bar){
    window.dispatchEvent(new Event('ms:updated'));
+   // The app may still be mounting on a slow device.
+   if(!retryTimer&&retries<12){
+    retries++;
+    retryTimer=setTimeout(()=>{retryTimer=0;paint()},500);
+   }
    return;
   }
+  clearTimeout(retryTimer);retryTimer=0;
   const action=bar.querySelector('button.btn');
   if(!action||action.dataset.notice)return;
   action.dataset.notice='1';
@@ -34,7 +55,10 @@
  async function check(){
   try{
    const r=await send('check');
-   if(r.waiting){if(waiting!==r.version)later=false;waiting=r.version;paint()}
+   if(r.waiting){
+    if(waiting!==r.version){later=false;retries=0}
+    waiting=r.version;paint();
+   }
   }catch{}
  }
  document.addEventListener('click',async e=>{
@@ -56,16 +80,19 @@
  },true);
  function ready(){
   new MutationObserver(()=>{if(waiting&&!later&&document.querySelector('.upd'))paint()}).observe(document.body,{subtree:true,childList:true});
+  try{window.Telegram?.WebApp?.onEvent?.('activated',resume)}catch{}
   check();setTimeout(check,1200);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
  navigator.serviceWorker?.addEventListener('controllerchange',check);
- window.addEventListener('pageshow',check);
+ window.addEventListener('pageshow',resume);
+ window.addEventListener('online',resume);
+ window.addEventListener('focus',resume);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
- setInterval(()=>{if(!document.hidden)navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{})},120000);
+ setInterval(resume,120000);
 }
 )();</script>
-    <meta name="mirstudy-release" content="warm161226-a4641680">
+    <meta name="mirstudy-release" content="tg161226-56f7f72a">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
