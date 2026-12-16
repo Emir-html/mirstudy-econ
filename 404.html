@@ -236,9 +236,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="silk161226-91f30c2b">
-    <meta name="mirstudy-revision" content="2026121612">
-    <meta name="mirstudy-release-note" content="Тонкие стеклянные капли и брызги на заставке. Плавные переходы между разделами.">
+    <meta name="mirstudy-release" content="dstart161226-de3a119a">
+    <meta name="mirstudy-revision" content="2026121613">
+    <meta name="mirstudy-release-note" content="Д0 · Новый вариант D11–03 и отдельный доступ к прошлому результату.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -2305,7 +2305,7 @@ html:root .main .mg-hub{animation:none!important}
 (function(){
  const meta=document.querySelector('meta[name="mirstudy-release"]');
  const revision=document.querySelector('meta[name="mirstudy-revision"]');
- const current=meta.content, previous='lens161226-1a5610f7';
+ const current=meta.content, previous='silk161226-91f30c2b';
  const prefix='ms:release-', param=new URL(location.href).searchParams.get('ms_version');
  const read=(key)=>{
    for(const name of ['localStorage','sessionStorage']){
@@ -2319,10 +2319,11 @@ html:root .main .mg-hub{animation:none!important}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-d18959e8.js';
+ let file='index-c375f790.js';
  if(!approved && prior) {
    // No URL from local storage, the manifest or Telegram is ever executed.
    window.__msOffered={version:current,revision:Number(revision.content)};
+   const lens=saved==='lens161226-1a5610f7';
    const aero=saved==='aero161226-4b9e7ead';
    const flow=saved==='flow161226-233675de';
    const academy=saved==='academy161226-3fd66ef6';
@@ -2331,16 +2332,16 @@ html:root .main .mg-hub{animation:none!important}
    const intermediate=saved==='islands161226-278937be';
    const older=saved==='glass161226-212f63e5';
    const earlier=saved==='notice161226-7124ab3d'||saved==='tg161226-56f7f72a';
-   const oldVersion=earlier||older||intermediate||regional||review||academy||flow||aero?saved:previous;
+   const oldVersion=earlier||older||intermediate||regional||review||academy||flow||aero||lens?saved:previous;
    meta.content=oldVersion;
-   revision.content=earlier?(saved.startsWith('tg')?'2026121602':'2026121603'):older?'2026121604':intermediate?'2026121605':regional?'2026121606':review?'2026121607':academy?'2026121608':flow?'2026121609':aero?'2026121610':'2026121611';
-   document.getElementById('ms-silk').media='not all';if(oldVersion!==previous)document.getElementById('ms-lens').media='not all';if(oldVersion!==previous&&!aero)document.getElementById('ms-aero').media='not all';if(oldVersion!==previous&&!aero&&!flow)document.getElementById('ms-flow').media='not all';if(oldVersion!==previous&&!aero&&!flow&&!academy)document.getElementById('ms-academy').media='not all';if(oldVersion!==previous&&!aero&&!flow&&!academy&&!review)document.getElementById('ms-glass').media='not all';
-   if(!earlier&&oldVersion!==previous&&!aero&&!flow&&!academy&&!review)document.getElementById(older?'ms-older-glass':intermediate?'ms-previous-glass':'ms-regional-glass').media='all';
-   file=earlier?'index-77c5332a.js':older?'index-338535b5.js':intermediate?'index-a726d3f0.js':regional?'index-687fbcc0.js':review?'index-b7b9fa57.js':academy?'index-26b7d83a.js':flow?'index-639ac9fc.js':aero?'index-d5c31bf3.js':'index-7ae027df.js';
+   revision.content=earlier?(saved.startsWith('tg')?'2026121602':'2026121603'):older?'2026121604':intermediate?'2026121605':regional?'2026121606':review?'2026121607':academy?'2026121608':flow?'2026121609':aero?'2026121610':lens?'2026121611':'2026121612';
+   if(oldVersion!==previous)document.getElementById('ms-silk').media='not all';if(oldVersion!==previous&&!lens)document.getElementById('ms-lens').media='not all';if(oldVersion!==previous&&!lens&&!aero)document.getElementById('ms-aero').media='not all';if(oldVersion!==previous&&!lens&&!aero&&!flow)document.getElementById('ms-flow').media='not all';if(oldVersion!==previous&&!lens&&!aero&&!flow&&!academy)document.getElementById('ms-academy').media='not all';if(oldVersion!==previous&&!lens&&!aero&&!flow&&!academy&&!review)document.getElementById('ms-glass').media='not all';
+   if(!earlier&&oldVersion!==previous&&!lens&&!aero&&!flow&&!academy&&!review)document.getElementById(older?'ms-older-glass':intermediate?'ms-previous-glass':'ms-regional-glass').media='all';
+   file=earlier?'index-77c5332a.js':older?'index-338535b5.js':intermediate?'index-a726d3f0.js':regional?'index-687fbcc0.js':review?'index-b7b9fa57.js':academy?'index-26b7d83a.js':flow?'index-639ac9fc.js':aero?'index-d5c31bf3.js':lens?'index-7ae027df.js':'index-d18959e8.js';
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
- if(file==='index-d18959e8.js'){
+ if(file==='index-c375f790.js'){
   const load=(href,type)=>{
     const l=document.createElement('link');l.rel=type==='fetch'?'preload':'modulepreload';
     if(type==='fetch')l.as='fetch';l.crossOrigin='anonymous';l.href='./assets/'+href;document.head.append(l)
@@ -2734,7 +2735,7 @@ html:root .main .mg-hub{animation:none!important}
  }
 })();</script><script id="silk-animation">
 (function(){
- if(document.querySelector('meta[name="mirstudy-release"]').content!=='silk161226-91f30c2b')return;
+ if(!['silk161226-91f30c2b','dstart161226-de3a119a'].includes(document.querySelector('meta[name="mirstudy-release"]').content))return;
  const prior=window.__msBootMotion,reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  function show(){
   if(document.getElementById("ms-splash")||reduce()||!Element.prototype.animate)return;
@@ -3215,7 +3216,7 @@ html:root .main .mg-hub{animation:none!important}
  window.MSReference=show;
  window.__msBootMotion=()=>{
     try{
-     if(document.querySelector('meta[name="mirstudy-release"]').content!=='silk161226-91f30c2b'||sessionStorage.getItem('ms:handoff-v1')||sessionStorage.getItem('econ:splash')||reduce())return prior?.();
+     if(!['silk161226-91f30c2b','dstart161226-de3a119a'].includes(document.querySelector('meta[name="mirstudy-release"]').content)||sessionStorage.getItem('ms:handoff-v1')||sessionStorage.getItem('econ:splash')||reduce())return prior?.();
      sessionStorage.setItem('econ:splash','1')
     }catch{return prior?.()}
     show()
