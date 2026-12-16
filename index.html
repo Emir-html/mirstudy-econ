@@ -236,9 +236,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="answers171226-a7e44f6a">
-    <meta name="mirstudy-revision" content="2026121702">
-    <meta name="mirstudy-release-note" content="Баллы Д0 и пробных РЭ можно менять. В части 4 Д0 добавлена оценка по шагам.">
+    <meta name="mirstudy-release" content="poster171226-44b70525">
+    <meta name="mirstudy-revision" content="2026121703">
+    <meta name="mirstudy-release-note" content="Выбирай баллы в одно касание. Сохраняй результат Д0 и пробных РЭ картинкой в 2К.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -2305,7 +2305,7 @@ html:root .main .mg-hub{animation:none!important}
 (function(){
  const meta=document.querySelector('meta[name="mirstudy-release"]');
  const revision=document.querySelector('meta[name="mirstudy-revision"]');
- const current=meta.content, previous='report171226-cc456ba3';
+ const current=meta.content, previous='answers171226-a7e44f6a';
  const prefix='ms:release-', param=new URL(location.href).searchParams.get('ms_version');
  const read=(key)=>{
    for(const name of ['localStorage','sessionStorage']){
@@ -2319,10 +2319,11 @@ html:root .main .mg-hub{animation:none!important}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-83071104.js';
+ let file='index-ed38ae98.js';
  if(!approved && prior) {
    // No URL from local storage, the manifest or Telegram is ever executed.
    window.__msOffered={version:current,revision:Number(revision.content)};
+   const rep=saved==='report171226-cc456ba3';
    const keys=saved==='keys161226-76e23837';
    const dstart=saved==='dstart161226-de3a119a';
    const silk=saved==='silk161226-91f30c2b';
@@ -2335,21 +2336,21 @@ html:root .main .mg-hub{animation:none!important}
    const intermediate=saved==='islands161226-278937be';
    const older=saved==='glass161226-212f63e5';
    const earlier=saved==='notice161226-7124ab3d'||saved==='tg161226-56f7f72a';
-   const oldVersion=earlier||older||intermediate||regional||review||academy||flow||aero||lens||silk||dstart||keys?saved:previous;
+   const oldVersion=earlier||older||intermediate||regional||review||academy||flow||aero||lens||silk||dstart||keys||rep?saved:previous;
    meta.content=oldVersion;
-   revision.content=earlier?(saved.startsWith('tg')?'2026121602':'2026121603'):older?'2026121604':intermediate?'2026121605':regional?'2026121606':review?'2026121607':academy?'2026121608':flow?'2026121609':aero?'2026121610':lens?'2026121611':silk?'2026121612':dstart?'2026121613':keys?'2026121614':'2026121701';
-   if(oldVersion!==previous&&!keys&&!dstart&&!silk)document.getElementById('ms-silk').media='not all';if(oldVersion!==previous&&!keys&&!dstart&&!silk&&!lens)document.getElementById('ms-lens').media='not all';if(oldVersion!==previous&&!keys&&!dstart&&!silk&&!lens&&!aero)document.getElementById('ms-aero').media='not all';if(oldVersion!==previous&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow)document.getElementById('ms-flow').media='not all';if(oldVersion!==previous&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy)document.getElementById('ms-academy').media='not all';if(oldVersion!==previous&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy&&!review)document.getElementById('ms-glass').media='not all';
-   if(!earlier&&oldVersion!==previous&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy&&!review)document.getElementById(older?'ms-older-glass':intermediate?'ms-previous-glass':'ms-regional-glass').media='all';
-   file=earlier?'index-77c5332a.js':older?'index-338535b5.js':intermediate?'index-a726d3f0.js':regional?'index-687fbcc0.js':review?'index-b7b9fa57.js':academy?'index-26b7d83a.js':flow?'index-639ac9fc.js':aero?'index-d5c31bf3.js':lens?'index-7ae027df.js':silk?'index-d18959e8.js':dstart?'index-c375f790.js':keys?'index-9479bd51.js':'index-0ad6e427.js';
+   revision.content=earlier?(saved.startsWith('tg')?'2026121602':'2026121603'):older?'2026121604':intermediate?'2026121605':regional?'2026121606':review?'2026121607':academy?'2026121608':flow?'2026121609':aero?'2026121610':lens?'2026121611':silk?'2026121612':dstart?'2026121613':keys?'2026121614':rep?'2026121701':'2026121702';
+   if(oldVersion!==previous&&!rep&&!keys&&!dstart&&!silk)document.getElementById('ms-silk').media='not all';if(oldVersion!==previous&&!rep&&!keys&&!dstart&&!silk&&!lens)document.getElementById('ms-lens').media='not all';if(oldVersion!==previous&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero)document.getElementById('ms-aero').media='not all';if(oldVersion!==previous&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow)document.getElementById('ms-flow').media='not all';if(oldVersion!==previous&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy)document.getElementById('ms-academy').media='not all';if(oldVersion!==previous&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy&&!review)document.getElementById('ms-glass').media='not all';
+   if(!earlier&&oldVersion!==previous&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy&&!review)document.getElementById(older?'ms-older-glass':intermediate?'ms-previous-glass':'ms-regional-glass').media='all';
+   file=earlier?'index-77c5332a.js':older?'index-338535b5.js':intermediate?'index-a726d3f0.js':regional?'index-687fbcc0.js':review?'index-b7b9fa57.js':academy?'index-26b7d83a.js':flow?'index-639ac9fc.js':aero?'index-d5c31bf3.js':lens?'index-7ae027df.js':silk?'index-d18959e8.js':dstart?'index-c375f790.js':keys?'index-9479bd51.js':rep?'index-0ad6e427.js':'index-83071104.js';
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
- if(file==='index-83071104.js'){
+ if(file==='index-ed38ae98.js'){
   const load=(href,type)=>{
     const l=document.createElement('link');l.rel=type==='fetch'?'preload':'modulepreload';
     if(type==='fetch')l.as='fetch';l.crossOrigin='anonymous';l.href='./assets/'+href;document.head.append(l)
   };
-  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-4c2f9210.js','module')
+  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-789d06da.js','module')
  }
  document.write('<script type="module" crossorigin src="./assets/'+file+'"><\/script>');
 })();
@@ -2738,7 +2739,7 @@ html:root .main .mg-hub{animation:none!important}
  }
 })();</script><script id="silk-animation">
 (function(){
- if(!['silk161226-91f30c2b','dstart161226-de3a119a','keys161226-76e23837','report171226-cc456ba3','answers171226-a7e44f6a'].includes(document.querySelector('meta[name="mirstudy-release"]').content))return;
+ if(!['silk161226-91f30c2b','dstart161226-de3a119a','keys161226-76e23837','report171226-cc456ba3','answers171226-a7e44f6a','poster171226-44b70525'].includes(document.querySelector('meta[name="mirstudy-release"]').content))return;
  const prior=window.__msBootMotion,reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  function show(){
   if(document.getElementById("ms-splash")||reduce()||!Element.prototype.animate)return;
@@ -3219,7 +3220,7 @@ html:root .main .mg-hub{animation:none!important}
  window.MSReference=show;
  window.__msBootMotion=()=>{
     try{
-     if(!['silk161226-91f30c2b','dstart161226-de3a119a','keys161226-76e23837','report171226-cc456ba3','answers171226-a7e44f6a'].includes(document.querySelector('meta[name="mirstudy-release"]').content)||sessionStorage.getItem('ms:handoff-v1')||sessionStorage.getItem('econ:splash')||reduce())return prior?.();
+     if(!['silk161226-91f30c2b','dstart161226-de3a119a','keys161226-76e23837','report171226-cc456ba3','answers171226-a7e44f6a','poster171226-44b70525'].includes(document.querySelector('meta[name="mirstudy-release"]').content)||sessionStorage.getItem('ms:handoff-v1')||sessionStorage.getItem('econ:splash')||reduce())return prior?.();
      sessionStorage.setItem('econ:splash','1')
     }catch{return prior?.()}
     show()
@@ -3407,7 +3408,56 @@ html:root .main .mg-hub{animation:none!important}
  .mg-sub:has(>:nth-child(4)) .mg-select:has(option[value="t2"]:checked):before{content:'2 тур ВП'}
 }
 .rh.rh-exams>h1{font-size:clamp(20px,3vw,25px)}
-</style></head>
+</style><style id="ms-poster">:is(.d0r,.rh,#rh-drill) .ms-dots-block{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;margin:3px 0 8px}
+:is(.d0r,.rh,#rh-drill) .ms-dots-title,:is(.d0r,.rh,#rh-drill) .ms-dots-title>div{display:flex;align-items:center;justify-content:space-between;gap:0 12px;flex-wrap:wrap}
+.ms-dots-title{min-height:36px;font:620 14px/1.35 var(--font);color:var(--text)}
+.ms-dots-info{font-size:13px;font-weight:470;color:var(--dr-note,var(--text-muted))}
+:is(.d0r,.rh,#rh-drill) .ms-dots-block :is(.mgd-clear,.mgd-trigger){min-height:36px;background:none;border:0;padding:0;cursor:pointer;font:550 13px/1.3 var(--font);color:var(--dr-accent,var(--teal))}
+:is(.d0r,.rh,#rh-drill) :is(.ms-dots-block,.mgd-criteria) .mgd-digits{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:3px}
+:is(.d0r,.rh,#rh-drill) :is(.ms-dots-block,.mgd-criteria) .mgd-digits button{
+ position:relative;display:grid;place-items:center;isolation:isolate;width:44px;min-width:44px;min-height:44px;height:44px;flex:0 0 44px;padding:0;border:0;color:var(--text);border-radius:50%;background:none;box-shadow:none;cursor:pointer;font:580 15px/1 var(--font);font-variant-numeric:tabular-nums;touch-action:manipulation}
+:is(.d0r,.rh,#rh-drill) :is(.ms-dots-block,.mgd-criteria) .mgd-digits button::before{content:'';position:absolute;inset:2px;z-index:-1;background:var(--surface-2);border:1px solid var(--border);border-radius:50%;transition:background .15s,transform .15s}
+:is(.d0r,.rh,#rh-drill) :is(.ms-dots-block,.mgd-criteria) .mgd-digits button:hover::before{border-color:var(--teal)}
+:is(.d0r,.rh,#rh-drill) :is(.ms-dots-block,.mgd-criteria) .mgd-digits button:active::before{transform:scale(.91)}
+:is(.d0r,.rh,#rh-drill) :is(.ms-dots-block,.mgd-criteria) .mgd-digits button[aria-pressed=true]{color:#082e2a;font-weight:780}
+:is(.d0r,.rh,#rh-drill) :is(.ms-dots-block,.mgd-criteria) .mgd-digits button[aria-pressed=true]::before{background:linear-gradient(142deg,#b6f5ee,#69dcbc);border-color:#65cdb5;box-shadow:0 2px 10px #43cbac22}
+:is(.d0r,.rh,#rh-drill) .mgd-digits button:focus-visible,.mp-poster button:focus-visible{outline:2px solid var(--teal);outline-offset:0}
+.ms-part-grade{margin:8px 0 15px;min-width:0}
+.mp-poster{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-width:0;color:var(--text)}
+.mp-poster .mp-show,.mp-poster .mp-render button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;color:var(--text);font:600 15px/1.25 var(--font);background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:8px 14px;cursor:pointer}
+.mp-poster .mp-show{width:100%;justify-content:flex-start;text-align:left}
+.mp-poster .mp-show>svg:first-child{color:var(--teal)}
+.mp-poster .mp-show>svg{flex-shrink:0}
+.mp-poster .mp-show>svg:last-child{margin-left:auto}
+.mp-poster .mp-show[aria-expanded=true]>svg:last-child{transform:rotate(180deg)}
+.mp-poster .mp-show small{font:600 12px/1.2 var(--mono);letter-spacing:0;color:var(--text-muted)}
+.mp-poster .mp-render{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.mp-poster img,.mp-load{width:100%;aspect-ratio:16/9;height:auto;display:block;border-radius:16px;box-shadow:0 0 0 1px var(--border);user-select:auto;-webkit-touch-callout:default;-webkit-user-select:auto;pointer-events:auto}
+.mp-load{display:grid;place-items:center;color:var(--text-muted)}
+.mp-poster .mp-actions,.mp-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.mp-poster .mp-actions button{flex:1 1 152px}
+.mp-poster .mp-actions button:first-child{background:linear-gradient(120deg,#f9e3f7,#ebf4ff,#baf6ea);color:#101522}
+.mp-poster :is(.mp-hint,details p,.mp-info){font:480 13px/1.5 var(--font);color:var(--dr-note,var(--text-muted))}
+.mp-poster summary,.mp-poster a{color:var(--dr-accent,var(--teal));cursor:pointer;font-size:14px;font-weight:580}
+.mp-poster details p{margin:8px 0}
+@media (max-width:380px){.mp-poster .mp-show{font-size:14px;gap:6px;padding:7px 10px}.mp-poster .mp-show small{display:none}}
+@media(prefers-reduced-motion:reduce){.mgd-digits button::before{transition:none!important}}
+:is(.d0r,.rh,#rh-drill) .ms-dots-block{width:100%;container-type:inline-size}
+:is(.d0r,.rh,#rh-drill) .ms-dots-block .mgd-digits{gap:2px;max-width:100%}
+@container (min-width:320px) and (max-width:365px){
+  .ms-dots-block .mgd-digits:has(:nth-child(8)):not(:has(:nth-child(9))){width:182px}
+  .ms-dots-block .mgd-digits:has(:nth-child(9)):not(:has(:nth-child(11))){width:228px}
+  .ms-dots-block .mgd-digits:has(:nth-child(11)):not(:has(:nth-child(13))){width:274px}
+}
+@container (min-width:274px) and (max-width:319px){
+  .ms-dots-block .mgd-digits:has(:nth-child(7)):not(:has(:nth-child(9))){width:182px}
+  .ms-dots-block .mgd-digits:has(:nth-child(9)):not(:has(:nth-child(11))){width:228px}
+}
+@container (max-width:273px){
+ .ms-dots-block .mgd-digits:has(:nth-child(6)):not(:has(:nth-child(9))),.ms-dots-block .mgd-digits:has(:nth-child(11)):not(:has(:nth-child(13))){width:182px}
+}
+</style>
+</head>
   <body>
 <script>window.__msBootMotion?.()</script>
     <div id="root"></div>
