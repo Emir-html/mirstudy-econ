@@ -1,4 +1,4 @@
-const CACHE = "mirstudy-econ-tg161226-56f7f72a";
+const CACHE = "mirstudy-econ-notice161226-7124ab3d";
 const FILES = ["index.html", "404.html", "assets/index-77c5332a.js", "assets/re11-warmup-161226.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
 
 
@@ -48,6 +48,76 @@ function updateNotice(){
  window.__msNotice=true;
  let waiting='',busy=false,later=false,approved=false;
  let probing=false,lastProbe=-Infinity,retryTimer=0,retries=0;
+ // A freshly opened WebView can already be on the new HTML. Acknowledge the
+ // release displayed by the app, never the version of a waiting worker.
+ const receiptKey='ms:release-notice:seen';
+ let acknowledged='',direct=false;
+ const release=()=>document.querySelector('meta[name="mirstudy-release"]')?.content;
+ function seen(){
+  if(acknowledged===release())return true;
+  for(const name of ['localStorage','sessionStorage']){
+   try{if(window[name].getItem(receiptKey)===release()){acknowledged=release();return true}}catch{}
+  }
+  return false;
+ }
+ function hideReceipt(){document.getElementById('ms-release-info')?.remove()}
+ function inAttempt(){
+  if(!location.hash.startsWith('#/app/topics/vre-d11'))return false;
+  try{
+   const a=JSON.parse(localStorage.getItem('mir-re11-D11-02')||'{}');
+   if(a.start&&!a.end)return true;
+  }catch{}
+  return !!document.querySelector('.ms-warm.mw-in-progress');
+ }
+ function receipt(){
+  if(acknowledged)return;
+  const note=document.querySelector('meta[name="mirstudy-release-note"]');
+  if(!note||!release()||!document.body)return;
+  if(waiting||approved||busy||document.querySelector('.upd,.onb-overlay,[aria-modal="true"],#ms-splash')||seen()||inAttempt()){
+   hideReceipt();return;
+  }
+  if(document.hidden||document.getElementById('ms-release-info')||!document.querySelector('#root main'))return;
+  const panel=document.createElement('aside');
+  panel.id='ms-release-info';panel.setAttribute('role','status');
+  panel.setAttribute('aria-live','polite');panel.setAttribute('aria-atomic','true');
+  panel.setAttribute('data-release',release());
+  panel.style.cssText='position:fixed;top:calc(max(var(--safe-t,0px),env(safe-area-inset-top,0px)) + 12px);left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;width:min(480px,calc(100vw - 28px));padding:14px 15px;border-radius:18px;border:1px solid var(--border);box-shadow:var(--pop-shadow);background:var(--surface);color:var(--text);font-family:var(--font);box-sizing:border-box;flex-wrap:wrap';
+  const copy=document.createElement('div');copy.style.cssText='flex:1 1 190px;min-width:0';
+  const title=document.createElement('strong');title.textContent='МирСтади обновлён';
+  title.style.cssText='display:block;font-size:16px;line-height:1.35;color:var(--teal);font-weight:680';
+  const text=document.createElement('div');text.textContent=note.content;
+  text.style.cssText='font-size:14px;line-height:1.45;margin-top:3px';
+  const confirm=document.createElement('button');confirm.type='button';
+  confirm.className='btn btn-sm btn-primary';confirm.textContent='Понятно';
+  confirm.style.cssText='min-height:44px;margin-left:auto;font-size:14px';
+  confirm.addEventListener('click',()=>{
+   acknowledged=release();
+   try{localStorage.setItem(receiptKey,acknowledged)}
+   catch{try{sessionStorage.setItem(receiptKey,acknowledged)}catch{}}
+   hideReceipt();
+  });
+  copy.append(title,text);panel.append(copy,confirm);document.body.appendChild(panel);
+ }
+ function offer(version,withoutWorker){
+  if(waiting!==version){later=false;retries=0}
+  waiting=version;direct=withoutWorker;hideReceipt();paint();
+ }
+ // WebViews without a controlling service worker can still see the next
+ // published release. The server supplies only a revision, never a URL.
+ async function checkDirect(){
+  const current=Number(document.querySelector('meta[name="mirstudy-revision"]')?.content);
+  if(!Number.isSafeInteger(current)||current<=0)return;
+  const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),6000);
+  try{
+   const url=new URL('./release.json',location.href);
+   const res=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal});
+   if(!res.ok)return;
+   const data=await res.json();
+   if(navigator.serviceWorker?.controller||!Number.isSafeInteger(data.revision)||data.revision<=current||
+     typeof data.version!=='string'||!/^[a-z0-9-]{4,64}$/.test(data.version)||data.version===release())return;
+   offer('mirstudy-econ-'+data.version,true);
+  }finally{clearTimeout(timeout)}
+ }
  // Telegram may activate the Mini App without changing document.visibilityState.
  async function probe(){
   if(document.hidden||approved||busy||probing)return;
@@ -55,7 +125,11 @@ function updateNotice(){
   try{
    await check();
    if(performance.now()-lastProbe<4000||!navigator.onLine)return;
-   const reg=await navigator.serviceWorker?.getRegistration();
+   if(!navigator.serviceWorker?.controller){
+    lastProbe=performance.now();
+    await checkDirect();return;
+   }
+   const reg=await navigator.serviceWorker.getRegistration();
    if(!reg||reg.installing)return;
    lastProbe=performance.now();
    await reg.update();
@@ -73,6 +147,7 @@ function updateNotice(){
  }
  function paint(){
   if(!waiting||later||approved)return;
+  hideReceipt();
   let bar=document.querySelector('.upd');
   if(!bar){
    window.dispatchEvent(new Event('ms:updated'));
@@ -98,21 +173,32 @@ function updateNotice(){
  async function check(){
   try{
    const r=await send('check');
-   if(r.waiting){
-    if(waiting!==r.version){later=false;retries=0}
-    waiting=r.version;paint();
-   }
-  }catch{}
+   if(r.waiting)offer(r.version,false);
+   else if(release()&&r.version!=='mirstudy-econ-'+release())offer(r.version,false);
+  }catch{}finally{receipt()}
  }
+ // The bundle also sends an optimistic controllerchange event. The worker's
+ // check above is authoritative, so do not paint an unconfirmed second bar.
+ window.addEventListener('ms:updated',event=>{
+  if(!waiting||later)event.stopImmediatePropagation();
+ },true);
  document.addEventListener('click',async e=>{
   const button=e.target.closest?.('.upd button');
-  if(!button||approved)return;
+  if(!button||approved||!waiting)return;
   if(button.getAttribute('aria-label')==='Позже'){later=true;return}
   if(!button.matches('.btn'))return;
   e.preventDefault();e.stopImmediatePropagation();
   if(busy)return;
   busy=true;
   try{
+   // No worker to acknowledge in this WebView. Keep the existing app's
+   // progress flush and reload, using a fresh URL only after explicit consent.
+   if(direct&&!navigator.serviceWorker?.controller){
+    const url=new URL(location.href);
+    url.searchParams.set('ms_version',waiting.slice('mirstudy-econ-'.length));
+    history.replaceState(history.state,'',url);
+    approved=true;button.click();return;
+   }
    const r=await send('accept');
    if(r.waiting){waiting=r.version;throw Error()}
    approved=true;
@@ -122,9 +208,16 @@ function updateNotice(){
   }
  },true);
  function ready(){
-  new MutationObserver(()=>{if(waiting&&!later&&document.querySelector('.upd'))paint()}).observe(document.body,{subtree:true,childList:true});
+  // Wait for the real screen behind the splash. Never hide a receipt on a timer.
+  const ui=new MutationObserver(()=>{
+   if(waiting&&!later&&document.querySelector('.upd'))paint();
+   if(!waiting&&!acknowledged)receipt();
+  });
+  ui.observe(document.body,{subtree:true,childList:true});
+  window.addEventListener('hashchange',receipt);
+  window.addEventListener('storage',e=>{if(e.key?.endsWith(receiptKey))receipt()});
   try{window.Telegram?.WebApp?.onEvent?.('activated',resume)}catch{}
-  check();setTimeout(check,1200);
+  resume();setTimeout(check,1200);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
  navigator.serviceWorker?.addEventListener('controllerchange',check);
