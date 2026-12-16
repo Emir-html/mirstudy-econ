@@ -1,5 +1,5 @@
-const CACHE = "mirstudy-econ-islands161226-278937be";
-const FILES = ["index.html", "404.html", "assets/index-a726d3f0.js", "assets/navigation-161226-3a8ce8d8.js", "assets/re11-warmup-161226.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
+const CACHE = "mirstudy-econ-regional161226-21aec465";
+const FILES = ["index.html", "404.html", "assets/index-687fbcc0.js", "assets/navigation-161226-f7670b2d.js", "assets/re11-warmup-161226.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
 
 
 // §12.5 · 14.12.2026. A downloaded release is not an accepted release.
