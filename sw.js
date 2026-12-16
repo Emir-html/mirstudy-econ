@@ -1,5 +1,5 @@
-const CACHE = "mirstudy-econ-review161226-b4d53609";
-const FILES = ["index.html", "404.html", "assets/index-b7b9fa57.js", "assets/navigation-161226-bfaf877d.js", "assets/re11-warmup-161226.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
+const CACHE = "mirstudy-econ-academy161226-3fd66ef6";
+const FILES = ["index.html", "404.html", "assets/index-26b7d83a.js", "assets/study-32eeb4a6.js", "assets/navigation-161226-c7ca84f9.js", "assets/re11-warmup-161226.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
 
 
 // §12.5 · 14.12.2026. A downloaded release is not an accepted release.
@@ -197,7 +197,7 @@ self.addEventListener("fetch",event=>{
  const rel=u.pathname.slice(new URL(self.registration.scope).pathname.length);
  const file=rel||"index.html";
  // Keep the pinned bundle available offline until the reader accepts the release.
- const bundle=/^assets\/(?:index-[0-9a-f]{8}|re11-warmup-\d+|navigation-\d+-[0-9a-f]{8})\.js$/.test(file);
+ const bundle=/^assets\/(?:index-[0-9a-f]{8}|study-[0-9a-f]{8}|re11-warmup-\d+|navigation-\d+-[0-9a-f]{8})\.js$/.test(file);
  if(!FILES.includes(file)&&!bundle&&req.mode!=="navigate")return;
  event.respondWith((async()=>{
   const selected=await choice()||CACHE;

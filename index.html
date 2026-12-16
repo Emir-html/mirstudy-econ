@@ -145,9 +145,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="review161226-b4d53609">
-    <meta name="mirstudy-revision" content="2026121607">
-    <meta name="mirstudy-release-note" content="Иконки 17 px с подписями. В уроках РЭ уточнены условия, разборы и проверка ответов.">
+    <meta name="mirstudy-release" content="academy161226-3fd66ef6">
+    <meta name="mirstudy-revision" content="2026121608">
+    <meta name="mirstudy-release-note" content="Библиотека из 32 направлений, пробные РЭ и финалы 10 модулей. РЭ 2025 оставлен для контрольной.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -1839,11 +1839,65 @@ body .ms-home-panel .ms-hp-foot button {padding:9px 0;font-weight:600}
   .sidebar .side-item[href="#/app/tests"] span {font-size:10px}
 }
 </style>
-<script id="ms-choose-version">// Launch the last version first, also on a direct GET in a new Telegram WebView.
+<style id="ms-academy">.rh{--rh:color-mix(in srgb,var(--teal) 60%,var(--sage));--rh-soft:color-mix(in srgb,var(--rh) 10%,var(--surface));display:flex;flex-direction:column;gap:14px;color:var(--text);min-width:0;max-width:100%;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.rh.page.wide{max-width:1000px;margin-inline:auto}
+.rh *{box-sizing:border-box;min-width:0}
+.rh .ms-sg{margin:0}
+.rh p{margin:10px 0;white-space:pre-line;font-size:inherit;line-height:1.6}
+.rh h1,.rh h2,.rh h3{margin:0;line-height:1.23;letter-spacing:-.03em;color:var(--text);font-weight:730}
+.rh h1{font-size:clamp(26px,4vw,36px)}.rh h2{font-size:clamp(22px,3vw,30px)}.rh h3{font-size:18px}
+.rh-muted{font-size:13px;font-weight:450;line-height:1.5;color:var(--text-muted);margin-top:5px}
+.rh-cap{font:650 11px/1.5 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--rh);margin-bottom:5px}
+.rh-box,.rh-grid .rh-shelf,.rh-promo .rh-list{background:linear-gradient(130deg,color-mix(in srgb,var(--rh) 5%,var(--surface)),var(--surface) 72%);box-shadow:var(--card-shadow);border:1px solid var(--border);border-radius:22px;padding:clamp(15px,2.4vw,24px)}
+.rh-box,.rh-stack{display:flex;flex-direction:column;gap:12px}
+.rh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rh .rh-btn,.rh .rh-input,.rh select{font:inherit;color:var(--text);line-height:1.4;border-radius:14px;padding:11px 15px;min-height:44px;background:var(--surface-2);border:1px solid var(--border);text-decoration:none;font-weight:600;cursor:pointer;transition:background .16s,transform .15s,border-color .16s;white-space:normal;text-align:center}
+.rh .rh-btn:disabled{opacity:.52;cursor:default}
+.rh .rh-opt:disabled{opacity:1}
+.rh .rh-btn:hover:not(:disabled){border-color:var(--rh)}
+.rh .rh-btn:active:not(:disabled){transform:scale(.987)}
+.rh .rh-btn:focus-visible,.rh input:focus-visible,.rh select:focus-visible,.rh summary:focus-visible{outline:2px solid var(--rh);outline-offset:3px}
+.rh .rh-shelf,.rh .rh-list{display:block;width:100%;text-align:left;background:var(--surface);padding:17px;border-radius:18px}
+.rh .rh-shelf{position:relative;padding-right:32px;background:linear-gradient(122deg,var(--rh-soft),var(--surface) 74%)}
+.rh .rh-shelf:after{content:'›';position:absolute;right:15px;top:calc(50% - 18px);font-size:25px;font-weight:450;color:var(--rh)}
+.rh .rh-list{margin:8px 0;font-weight:550}
+.rh .rh-input,.rh select{font-size:16px;width:100%;text-align:left;font-weight:450;cursor:auto;margin:5px 0;resize:vertical;background:var(--surface)}
+.rh .rh-btn.primary{background:linear-gradient(120deg,#9deacb,#b3e4ee);color:#08241e;border:0;font-weight:740}
+.rh .rh-btn.rh-simple,.rh-out{color:var(--rh);border:0;background:transparent;font-size:14px;min-height:34px;padding:6px 0;align-self:start;text-align:left;font-weight:650}
+.rh .rh-row,.rh-mark{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.rh-mark select{width:auto}.rh .rh-row>div{flex:1}
+.rh-tabs{display:flex;gap:5px;padding:4px;overflow:auto;scrollbar-width:none;border-radius:18px;background:var(--surface-2);border:1px solid var(--border);margin:7px 0;scroll-snap-type:x proximity}
+.rh-tabs .rh-btn{flex:1 0 auto;padding:9px 13px;border:0;font-size:14px;font-weight:580;min-height:39px;scroll-snap-align:start;background:none;color:var(--text-muted);white-space:nowrap}
+.rh-tabs .rh-btn.on{background:var(--surface);box-shadow:0 1px 5px #0001;color:var(--rh)}
+.rh .rh-opt{text-align:left;display:flex;align-items:center;gap:10px;font-weight:500;min-height:52px}
+.rh-no{flex:none;font-weight:650;border:1px solid var(--border);width:29px;height:29px;background:var(--surface);border-radius:50%;text-align:center;line-height:27px}
+.rh .rh-opt.pick{border-color:var(--rh);background:var(--rh-soft)}.rh .pick .rh-no{color:var(--rh);border-color:currentColor}
+.rh .rh-fold{margin:6px 0;padding:12px 14px;border:1px solid var(--border);border-radius:15px}
+.rh summary{cursor:pointer;font-size:14px;font-weight:630;line-height:1.45}
+.rh-dots{display:flex;flex-wrap:wrap;gap:6px}
+.rh-dots .rh-btn{flex:0 1 auto;padding:7px;min-height:37px;min-width:39px;font-size:13px;border-radius:12px;font-variant-numeric:tabular-nums}
+.rh-dots .rh-btn.good,.rh-answer{background:var(--rh-soft);color:var(--text);border-color:var(--rh)}
+.rh-dots .rh-btn.lost,.rh .urgent{color:var(--rust);background:var(--rust-soft)}
+.rh-dots .rh-btn.pending{background:var(--amber-soft);color:var(--amber)}
+.rh-dots .rh-btn.on{box-shadow:0 0 0 2px var(--rh);background:var(--text);color:var(--surface)}
+.rh-total,.rh-timer{font:700 29px/1.25 ui-monospace,monospace;letter-spacing:-.06em}.rh-timer{font-size:21px}
+.rh-answer{border-radius:15px;padding:14px;margin:12px 0}
+.rh-document{overflow:auto;max-height:68vh;background:white;border-radius:13px;touch-action:pan-x pan-y pinch-zoom;margin:8px auto}
+.rh-document img{display:block;width:100%;cursor:zoom-in}.rh-document.zoom img{width:1050px;max-width:none;cursor:zoom-out}
+.rh-inline{margin:24px 0}.rh-jump{margin-bottom:12px}.rh-promo .rh-list{background:linear-gradient(110deg,var(--rh-soft),var(--surface) 95%);margin:0 0 12px}.rh-arrow{font-size:23px;color:var(--rh)}
+.rh progress{width:100%;height:6px;accent-color:var(--rh)}
+.rh-focus{border-radius:16px;outline:2px solid var(--teal);outline-offset:5px;scroll-margin:100px}
+#rh-drill,#rh-top{scroll-margin-top:110px}
+.lesson .lb-p,.lesson .lesson-div{overflow-wrap:anywhere;min-width:0}
+.lesson .re-index{display:inline;white-space:nowrap}
+@media(max-width:660px){.rh-grid{grid-template-columns:1fr;gap:9px}.rh .rh-shelf{padding:14px 32px 14px 16px}.rh .rh-cap{font-size:10px}.rh .rh-list{padding:14px}.rh-inline .rh-box{padding:13px}.rh .rh-row{gap:7px}.rh-tabs .rh-btn{padding:8px 11px}.rh .rh-opt{padding:10px}.rh .rh-shelf h3{font-size:17px}.rh-dots .rh-btn{min-width:37px}.rh .rh-input{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.rh *{transition:none!important}}
+.rh-supp{margin:14px 0;padding:0 12px;border:1px solid var(--border, #858ba153);border-radius:16px}.rh-supp summary{padding:14px 0;color:var(--teal);font-weight:600;cursor:pointer}.rh-supp[open]{padding-bottom:10px}
+</style><script id="ms-choose-version">// Launch the last version first, also on a direct GET in a new Telegram WebView.
 (function(){
  const meta=document.querySelector('meta[name="mirstudy-release"]');
  const revision=document.querySelector('meta[name="mirstudy-revision"]');
- const current=meta.content, previous='regional161226-21aec465';
+ const current=meta.content, previous='review161226-b4d53609';
  const prefix='ms:release-', param=new URL(location.href).searchParams.get('ms_version');
  const read=(key)=>{
    for(const name of ['localStorage','sessionStorage']){
@@ -1857,19 +1911,20 @@ body .ms-home-panel .ms-hp-foot button {padding:9px 0;font-weight:600}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-b7b9fa57.js';
+ let file='index-26b7d83a.js';
  if(!approved && prior) {
    // No URL from local storage, the manifest or Telegram is ever executed.
    window.__msOffered={version:current,revision:Number(revision.content)};
+   const regional=saved==='regional161226-21aec465';
    const intermediate=saved==='islands161226-278937be';
    const older=saved==='glass161226-212f63e5';
    const earlier=saved==='notice161226-7124ab3d'||saved==='tg161226-56f7f72a';
-   const oldVersion=earlier||older||intermediate?saved:previous;
+   const oldVersion=earlier||older||intermediate||regional?saved:previous;
    meta.content=oldVersion;
-   revision.content=earlier?(saved.startsWith('tg')?'2026121602':'2026121603'):older?'2026121604':intermediate?'2026121605':'2026121606';
-   document.getElementById('ms-glass').media='not all';
-   if(!earlier)document.getElementById(older?'ms-older-glass':intermediate?'ms-previous-glass':'ms-regional-glass').media='all';
-   file=earlier?'index-77c5332a.js':older?'index-338535b5.js':intermediate?'index-a726d3f0.js':'index-687fbcc0.js';
+   revision.content=earlier?(saved.startsWith('tg')?'2026121602':'2026121603'):older?'2026121604':intermediate?'2026121605':regional?'2026121606':'2026121607';
+   document.getElementById('ms-academy').media='not all';if(oldVersion!==previous)document.getElementById('ms-glass').media='not all';
+   if(!earlier&&oldVersion!==previous)document.getElementById(older?'ms-older-glass':intermediate?'ms-previous-glass':'ms-regional-glass').media='all';
+   file=earlier?'index-77c5332a.js':older?'index-338535b5.js':intermediate?'index-a726d3f0.js':regional?'index-687fbcc0.js':'index-b7b9fa57.js';
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
