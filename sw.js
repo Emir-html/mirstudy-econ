@@ -1,4 +1,4 @@
-const CACHE = "mirstudy-econ-regional181226-8270b611";
+const CACHE = "mirstudy-econ-drops181226-22630d24";
 const FILES = ["assets/elastic-prep-16d5aa1c.js", "index.html", "404.html", "assets/index-8270b611.js", "assets/d0-answers-6fcdf22f.js", "assets/course-bbd1faa2.bin", "assets/study-05257c5a.js", "assets/navigation-41672a06.js", "assets/re11-warmup-16122602.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
 
 
@@ -84,7 +84,10 @@ function updateNotice(){
    let item=null;
    try{item=JSON.parse(sessionStorage.getItem(flag));sessionStorage.removeItem(flag)}catch{}
    const update=item?.release===visible()&&Date.now()-item.time<120000;
-   const el=stage(update,false);
+   // The accepted shell supplies its intro. A pinned shell keeps its own startup.
+   const intro=!reduced() && !document.hidden && window.__msEntryAnimation?.();
+   const el=intro||stage(update,false);
+   const abort=()=>{if(intro){if(el.isConnected)el.click()}else el.remove()};
    const started=performance.now();
    let done=false,cancelled=false;
    const touched=()=>{cancelled=true};
@@ -97,12 +100,13 @@ function updateNotice(){
     const page=document.querySelector('#root main');
     if(!failure&&!page&&!(document.querySelector('#root > *')&&performance.now()-started>2800))return;
     done=true;listener.disconnect();clearTimeout(fallback);
-    if(failure){remove();el.remove();return}
+    if(failure){remove();abort();return}
     afterPaint(()=>{
       if(update&&item.top>0&&item.hash===location.hash&&!cancelled&&document.querySelector('main .lesson')){
         window.scrollTo({top:item.top,behavior:'instant'})
       }
       remove();
+      if(intro)return;
       if(update){
         el.classList.add('mf-ok');
         el.querySelector('.mf-status').textContent='Обновление готово';
@@ -112,7 +116,7 @@ function updateNotice(){
    }
    const listener=new MutationObserver(reveal);
    listener.observe(document.body,{childList:true,subtree:true});
-   const fallback=setTimeout(()=>{listener.disconnect();remove();el.remove()},14500);
+   const fallback=setTimeout(()=>{listener.disconnect();remove();abort()},14500);
    reveal()
  };
 

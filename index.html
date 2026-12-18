@@ -36,7 +36,10 @@
    let item=null;
    try{item=JSON.parse(sessionStorage.getItem(flag));sessionStorage.removeItem(flag)}catch{}
    const update=item?.release===visible()&&Date.now()-item.time<120000;
-   const el=stage(update,false);
+   // The accepted shell supplies its intro. A pinned shell keeps its own startup.
+   const intro=!reduced() && !document.hidden && window.__msEntryAnimation?.();
+   const el=intro||stage(update,false);
+   const abort=()=>{if(intro){if(el.isConnected)el.click()}else el.remove()};
    const started=performance.now();
    let done=false,cancelled=false;
    const touched=()=>{cancelled=true};
@@ -49,12 +52,13 @@
     const page=document.querySelector('#root main');
     if(!failure&&!page&&!(document.querySelector('#root > *')&&performance.now()-started>2800))return;
     done=true;listener.disconnect();clearTimeout(fallback);
-    if(failure){remove();el.remove();return}
+    if(failure){remove();abort();return}
     afterPaint(()=>{
       if(update&&item.top>0&&item.hash===location.hash&&!cancelled&&document.querySelector('main .lesson')){
         window.scrollTo({top:item.top,behavior:'instant'})
       }
       remove();
+      if(intro)return;
       if(update){
         el.classList.add('mf-ok');
         el.querySelector('.mf-status').textContent='Обновление готово';
@@ -64,7 +68,7 @@
    }
    const listener=new MutationObserver(reveal);
    listener.observe(document.body,{childList:true,subtree:true});
-   const fallback=setTimeout(()=>{listener.disconnect();remove();el.remove()},14500);
+   const fallback=setTimeout(()=>{listener.disconnect();remove();abort()},14500);
    reveal()
  };
 
@@ -236,9 +240,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="regional181226-8270b611">
-    <meta name="mirstudy-revision" content="2026121807">
-    <meta name="mirstudy-release-note" content="Три варианта по каждому модулю от РЭ до РЭ++. В эластичности появился урок 11Б, в КПВ — новый разбор в уроке 20.">
+    <meta name="mirstudy-release" content="drops181226-22630d24">
+    <meta name="mirstudy-revision" content="2026121808">
+    <meta name="mirstudy-release-note" content="Вернулась заставка с двумя каплями и перелётом к логотипу. Нажми на экран, чтобы пропустить её.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -2323,7 +2327,7 @@ html:root .main .mg-hub{animation:none!important}
  if(!approved && prior) {
    // No URL from local storage, the manifest or Telegram is ever executed.
    window.__msOffered={version:current,revision:Number(revision.content)};
-   const sameRegional=!saved||saved==='conspect181226-627f5c2f';const sameSheet=saved==='point181226-6fc3c1d2';const samePoint=saved==='brief181226-465404af';const sameBrief=saved==='formula181226-652b99bf';const sameFormulas=saved==='examples181226-19aba1e4';const sameExamples=saved==='outline181226-46143e1d';const sameOutline=saved==='review171226-8f7c422a';const sameReview=saved==='stage171226-546fd48d';const sameStage=saved==='prep171226-21242abc';const samePrep=saved==='calc171226-29dcc648';const sameCalc=saved==='progress171226-28e7b791';const sameProgress=saved==='paper171226-5801e17e';const samePaper=saved==='layout171226-944ee483';const sameLayout=saved==='proof171226-9b7be896';const sameProof=saved==='audit171226-56974928';const sameAudit=saved==='joint171226-9c27cd92';const sameSteps=saved==='steps171226-8f439436';const sameElastic=saved==='elastic171226-553d52d4';const sameLevels=saved==='levels171226-21be918b';const sameTopics=saved==='topics171226-1fe4ef94';const sameCourse=saved==='course171226-930e3831';const answer=saved==='answers171226-a7e44f6a';
+   const sameEntry=!saved||saved==='regional181226-8270b611';const sameRegional=saved==='conspect181226-627f5c2f';const sameSheet=saved==='point181226-6fc3c1d2';const samePoint=saved==='brief181226-465404af';const sameBrief=saved==='formula181226-652b99bf';const sameFormulas=saved==='examples181226-19aba1e4';const sameExamples=saved==='outline181226-46143e1d';const sameOutline=saved==='review171226-8f7c422a';const sameReview=saved==='stage171226-546fd48d';const sameStage=saved==='prep171226-21242abc';const samePrep=saved==='calc171226-29dcc648';const sameCalc=saved==='progress171226-28e7b791';const sameProgress=saved==='paper171226-5801e17e';const samePaper=saved==='layout171226-944ee483';const sameLayout=saved==='proof171226-9b7be896';const sameProof=saved==='audit171226-56974928';const sameAudit=saved==='joint171226-9c27cd92';const sameSteps=saved==='steps171226-8f439436';const sameElastic=saved==='elastic171226-553d52d4';const sameLevels=saved==='levels171226-21be918b';const sameTopics=saved==='topics171226-1fe4ef94';const sameCourse=saved==='course171226-930e3831';const answer=saved==='answers171226-a7e44f6a';
    const rep=saved==='report171226-cc456ba3';
    const keys=saved==='keys161226-76e23837';
    const dstart=saved==='dstart161226-de3a119a';
@@ -2338,11 +2342,11 @@ html:root .main .mg-hub{animation:none!important}
    const older=saved==='glass161226-212f63e5';
    const earlier=saved==='notice161226-7124ab3d'||saved==='tg161226-56f7f72a';
    const oldVersion=earlier||older||intermediate||regional||review||academy||flow||aero||lens||silk||dstart||keys||rep||answer?saved:previous;
-   meta.content=sameRegional?"conspect181226-627f5c2f":sameSheet?"point181226-6fc3c1d2":samePoint?"brief181226-465404af":sameBrief?"formula181226-652b99bf":sameFormulas?"examples181226-19aba1e4":sameExamples?"outline181226-46143e1d":sameOutline?"review171226-8f7c422a":sameReview?"stage171226-546fd48d":sameStage?"prep171226-21242abc":samePrep?"calc171226-29dcc648":sameCalc?"progress171226-28e7b791":sameProgress?"paper171226-5801e17e":samePaper?"layout171226-944ee483":sameLayout?"proof171226-9b7be896":sameProof?"audit171226-56974928":sameAudit?"joint171226-9c27cd92":sameSteps?"steps171226-8f439436":sameElastic?"elastic171226-553d52d4":sameLevels?"levels171226-21be918b":sameTopics?"topics171226-1fe4ef94":sameCourse?"course171226-930e3831":oldVersion;
-   revision.content=sameRegional?'2026121806':sameSheet?'2026121805':samePoint?'2026121804':sameBrief?'2026121803':sameFormulas?'2026121802':sameExamples?'2026121801':sameOutline?'2026121719':sameReview?'2026121718':sameStage?'2026121717':samePrep?'2026121716':sameCalc?'2026121715':sameProgress?'2026121714':samePaper?'2026121713':sameLayout?'2026121712':sameProof?'2026121711':sameAudit?'2026121710':sameSteps?'2026121709':sameElastic?'2026121708':sameLevels?'2026121707':sameTopics?'2026121706':sameCourse?'2026121705':earlier?(saved.startsWith('tg')?'2026121602':'2026121603'):older?'2026121604':intermediate?'2026121605':regional?'2026121606':review?'2026121607':academy?'2026121608':flow?'2026121609':aero?'2026121610':lens?'2026121611':silk?'2026121612':dstart?'2026121613':keys?'2026121614':rep?'2026121701':answer?'2026121702':'2026121703';
+   meta.content=sameEntry?"regional181226-8270b611":sameRegional?"conspect181226-627f5c2f":sameSheet?"point181226-6fc3c1d2":samePoint?"brief181226-465404af":sameBrief?"formula181226-652b99bf":sameFormulas?"examples181226-19aba1e4":sameExamples?"outline181226-46143e1d":sameOutline?"review171226-8f7c422a":sameReview?"stage171226-546fd48d":sameStage?"prep171226-21242abc":samePrep?"calc171226-29dcc648":sameCalc?"progress171226-28e7b791":sameProgress?"paper171226-5801e17e":samePaper?"layout171226-944ee483":sameLayout?"proof171226-9b7be896":sameProof?"audit171226-56974928":sameAudit?"joint171226-9c27cd92":sameSteps?"steps171226-8f439436":sameElastic?"elastic171226-553d52d4":sameLevels?"levels171226-21be918b":sameTopics?"topics171226-1fe4ef94":sameCourse?"course171226-930e3831":oldVersion;
+   revision.content=sameEntry?'2026121807':sameRegional?'2026121806':sameSheet?'2026121805':samePoint?'2026121804':sameBrief?'2026121803':sameFormulas?'2026121802':sameExamples?'2026121801':sameOutline?'2026121719':sameReview?'2026121718':sameStage?'2026121717':samePrep?'2026121716':sameCalc?'2026121715':sameProgress?'2026121714':samePaper?'2026121713':sameLayout?'2026121712':sameProof?'2026121711':sameAudit?'2026121710':sameSteps?'2026121709':sameElastic?'2026121708':sameLevels?'2026121707':sameTopics?'2026121706':sameCourse?'2026121705':earlier?(saved.startsWith('tg')?'2026121602':'2026121603'):older?'2026121604':intermediate?'2026121605':regional?'2026121606':review?'2026121607':academy?'2026121608':flow?'2026121609':aero?'2026121610':lens?'2026121611':silk?'2026121612':dstart?'2026121613':keys?'2026121614':rep?'2026121701':answer?'2026121702':'2026121703';
    if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk)document.getElementById('ms-silk').media='not all';if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens)document.getElementById('ms-lens').media='not all';if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero)document.getElementById('ms-aero').media='not all';if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow)document.getElementById('ms-flow').media='not all';if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy)document.getElementById('ms-academy').media='not all';if(oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy&&!review)document.getElementById('ms-glass').media='not all';
    if(!earlier&&oldVersion!==previous&&!answer&&!rep&&!keys&&!dstart&&!silk&&!lens&&!aero&&!flow&&!academy&&!review)document.getElementById(older?'ms-older-glass':intermediate?'ms-previous-glass':'ms-regional-glass').media='all';
-   file=sameRegional?'index-627f5c2f.js':sameSheet?'index-6fc3c1d2.js':samePoint?'index-465404af.js':sameBrief?'index-652b99bf.js':sameFormulas?'index-19aba1e4.js':sameExamples?'index-46143e1d.js':sameOutline?'index-8f7c422a.js':sameReview?'index-546fd48d.js':sameStage?'index-21242abc.js':samePrep?'index-29dcc648.js':sameCalc?'index-28e7b791.js':sameProgress?'index-5801e17e.js':samePaper?'index-944ee483.js':sameLayout?'index-9b7be896.js':sameProof?'index-56974928.js':sameAudit?'index-9c27cd92.js':sameSteps?'index-8f439436.js':sameElastic?'index-553d52d4.js':sameLevels?'index-73203ce8.js':sameTopics?'index-525f1024.js':sameCourse?'index-6dc5fc8e.js':earlier?'index-77c5332a.js':older?'index-338535b5.js':intermediate?'index-a726d3f0.js':regional?'index-687fbcc0.js':review?'index-b7b9fa57.js':academy?'index-26b7d83a.js':flow?'index-639ac9fc.js':aero?'index-d5c31bf3.js':lens?'index-7ae027df.js':silk?'index-d18959e8.js':dstart?'index-c375f790.js':keys?'index-9479bd51.js':rep?'index-0ad6e427.js':answer?'index-83071104.js':'index-ed38ae98.js';
+   file=sameEntry?'index-8270b611.js':sameRegional?'index-627f5c2f.js':sameSheet?'index-6fc3c1d2.js':samePoint?'index-465404af.js':sameBrief?'index-652b99bf.js':sameFormulas?'index-19aba1e4.js':sameExamples?'index-46143e1d.js':sameOutline?'index-8f7c422a.js':sameReview?'index-546fd48d.js':sameStage?'index-21242abc.js':samePrep?'index-29dcc648.js':sameCalc?'index-28e7b791.js':sameProgress?'index-5801e17e.js':samePaper?'index-944ee483.js':sameLayout?'index-9b7be896.js':sameProof?'index-56974928.js':sameAudit?'index-9c27cd92.js':sameSteps?'index-8f439436.js':sameElastic?'index-553d52d4.js':sameLevels?'index-73203ce8.js':sameTopics?'index-525f1024.js':sameCourse?'index-6dc5fc8e.js':earlier?'index-77c5332a.js':older?'index-338535b5.js':intermediate?'index-a726d3f0.js':regional?'index-687fbcc0.js':review?'index-b7b9fa57.js':academy?'index-26b7d83a.js':flow?'index-639ac9fc.js':aero?'index-d5c31bf3.js':lens?'index-7ae027df.js':silk?'index-d18959e8.js':dstart?'index-c375f790.js':keys?'index-9479bd51.js':rep?'index-0ad6e427.js':answer?'index-83071104.js':'index-ed38ae98.js';
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
@@ -2740,12 +2744,13 @@ html:root .main .mg-hub{animation:none!important}
  }
 })();</script><script id="silk-animation">
 (function(){
- if(!['silk161226-91f30c2b','dstart161226-de3a119a','keys161226-76e23837','report171226-cc456ba3','answers171226-a7e44f6a','poster171226-44b70525','regional181226-8270b611'].includes(document.querySelector('meta[name="mirstudy-release"]').content))return;
+ // Earlier releases keep their original first-launch behavior while an update is deferred.
+ if(window.__msOffered && !['silk161226-91f30c2b','dstart161226-de3a119a','keys161226-76e23837','report171226-cc456ba3','answers171226-a7e44f6a','poster171226-44b70525','regional181226-8270b611'].includes(document.querySelector('meta[name="mirstudy-release"]').content))return;
  const prior=window.__msBootMotion,reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  function show(){
   if(document.getElementById("ms-splash")||reduce()||!Element.prototype.animate)return;
   document.body.insertAdjacentHTML('beforeend',"<div id=\"ms-splash\" class=\"ml-reference\" role=\"button\" aria-label=\"Пропустить заставку\" tabindex=\"0\">\n  <div class=\"mss-back\"></div>\n  <canvas class=\"mss-fx\"></canvas>\n  <div class=\"mss-world\">\n    <div class=\"mss-ring\"></div><div class=\"mss-ring\"></div>\n    <div class=\"mss-goo mss-goo1\"></div>\n    <div class=\"mss-goo mss-goo2\"></div>\n    <div class=\"mss-stage\"><div class=\"mss-grp\">\n      <div class=\"mss-ic\"><svg viewBox=\"0 0 64 64\"><rect x=\"0.75\" y=\"0.75\" width=\"62.5\" height=\"62.5\" rx=\"17.5\" fill=\"#0A0A0A\" stroke=\"var(--logo-edge, #0A0A0A)\" stroke-width=\"1.5\"/><path d=\"M18 45V19l14 16 14-16v26\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></div>\n      <span class=\"bw-lock mss-lock\"><span class=\"brand-mir\"><i>M</i><i>I</i><i>R</i><i>S</i><i>T</i><i>U</i><i>D</i><i>Y</i></span><span class=\"brand-biz\"><i>E</i><i>C</i><i>O</i><i>N</i><i>O</i><i>M</i><i>I</i><i>C</i><i>S</i></span></span>\n    </div></div>\n  </div>\n  <div class=\"mss-orb\"><div class=\"mss-swirl\"></div><div class=\"mss-hl\"></div></div>\n  <div class=\"mss-goo mss-goo1 mss-goo3\"></div>\n</div>");
-  try{run()}catch(_){document.documentElement.classList.remove('mss-on');document.querySelector('.ml-reference')?.remove()}
+  try{run();return document.getElementById("ms-splash")}catch(_){document.documentElement.classList.remove('mss-on');document.querySelector('.ml-reference')?.remove()}
  }
  function run(){
   var el = document.getElementById("ms-splash"), root = document.documentElement;
@@ -3219,9 +3224,13 @@ html:root .main .mg-hub{animation:none!important}
 
  }
  window.MSReference=show;
+ if(!window.__msOffered){
+    window.__msEntryAnimation=show;
+    return;
+ }
  window.__msBootMotion=()=>{
     try{
-     if(!['silk161226-91f30c2b','dstart161226-de3a119a','keys161226-76e23837','report171226-cc456ba3','answers171226-a7e44f6a','poster171226-44b70525','regional181226-8270b611'].includes(document.querySelector('meta[name="mirstudy-release"]').content)||sessionStorage.getItem('ms:handoff-v1')||sessionStorage.getItem('econ:splash')||reduce())return prior?.();
+     if(sessionStorage.getItem('ms:handoff-v1')||sessionStorage.getItem('econ:splash')||reduce())return prior?.();
      sessionStorage.setItem('econ:splash','1')
     }catch{return prior?.()}
     show()
