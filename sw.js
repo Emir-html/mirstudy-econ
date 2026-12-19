@@ -1,5 +1,5 @@
-const CACHE = "mirstudy-econ-lesson191226-c3487bac";
-const FILES = ["assets/elastic-prep-16d5aa1c.js", "index.html", "404.html", "assets/index-c3487bac.js", "assets/d0-answers-6fcdf22f.js", "assets/course-bbd1faa2.bin", "assets/study-d1b958c6.js", "assets/lessons-5a94f23f.js", "assets/navigation-41672a06.js", "assets/re11-warmup-16122602.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
+const CACHE = "mirstudy-econ-lesson191226-07fba93c";
+const FILES = ["assets/elastic-prep-d5f9d693.js", "index.html", "404.html", "assets/index-07fba93c.js", "assets/d0-answers-6fcdf22f.js", "assets/course-bbd1faa2.bin", "assets/study-af66359c.js", "assets/lessons-5a94f23f.js", "assets/navigation-41672a06.js", "assets/re11-warmup-16122602.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
 
 
 // §12.5 · 14.12.2026. A downloaded release is not an accepted release.
@@ -294,7 +294,7 @@ self.addEventListener("fetch",event=>{
  const rel=u.pathname.slice(new URL(self.registration.scope).pathname.length);
  const file=rel||"index.html";if(file==="preview-re.html"||file==="MirStudy-AB.jpg")return;
  // Keep the pinned bundle available offline until the reader accepts the release.
- const bundle=/^assets\/(?:index-[0-9a-f]{8}|study-[0-9a-f]{8}|lessons-[0-9a-f]{8}|re11-warmup-\d+|navigation-\d+-[0-9a-f]{8})\.js$/.test(file);
+ const bundle=/^assets\/(?:index-[0-9a-f]{8}|study-[0-9a-f]{8}|elastic-prep-[0-9a-f]{8}|lessons-[0-9a-f]{8}|re11-warmup-\d+|navigation-\d+-[0-9a-f]{8})\.js$/.test(file);
  if(!FILES.includes(file)&&!bundle&&req.mode!=="navigate")return;
  event.respondWith((async()=>{
   const selected=await choice()||CACHE;
