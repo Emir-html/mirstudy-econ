@@ -240,9 +240,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="lesson191226-fd721efd">
-    <meta name="mirstudy-revision" content="2026121906">
-    <meta name="mirstudy-release-note" content="Урок 11Б · Как восстановить спрос, предложение и импорт по одной точке.">
+    <meta name="mirstudy-release" content="lesson191226-0bbeaf16">
+    <meta name="mirstudy-revision" content="2026121907">
+    <meta name="mirstudy-release-note" content="Урок 11Б · Короткие решения во всех девяти примерах.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -2323,8 +2323,11 @@ html:root .main .mg-hub{animation:none!important}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-fd721efd.js';
- if(!approved && prior && saved==='lesson191226-07fba93c'){
+ let file='index-0bbeaf16.js';
+ if(!approved && prior && saved==='lesson191226-fd721efd'){
+   window.__msOffered={version:current,revision:Number(revision.content)};
+   meta.content=saved; revision.content='2026121906'; file='index-fd721efd.js';
+ }else if(!approved && prior && saved==='lesson191226-07fba93c'){
    window.__msOffered={version:current,revision:Number(revision.content)};
    meta.content=saved; revision.content='2026121905'; file='index-07fba93c.js';
  }else if(!approved && prior && saved==='lesson191226-c3487bac'){
@@ -2364,12 +2367,12 @@ html:root .main .mg-hub{animation:none!important}
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
- if(file==='index-fd721efd.js'){
+ if(file==='index-0bbeaf16.js'){
   const load=(href,type)=>{
     const l=document.createElement('link');l.rel=type==='fetch'?'preload':'modulepreload';
     if(type==='fetch')l.as='fetch';l.crossOrigin='anonymous';l.href='./assets/'+href;document.head.append(l)
   };
-  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-62e68d1b.js','module');load('lessons-5a94f23f.js','module')
+  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-12ce6a6d.js','module');load('lessons-5a94f23f.js','module')
  }
  document.write('<script type="module" crossorigin src="./assets/'+file+'"><\/script>');
 })();
