@@ -240,9 +240,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="lesson191226-20a3a151">
-    <meta name="mirstudy-revision" content="2026121903">
-    <meta name="mirstudy-release-note" content="Уроки 12–61 · Новые объяснения, задачи РЭ, конспекты и проверка знаний.">
+    <meta name="mirstudy-release" content="lesson191226-c3487bac">
+    <meta name="mirstudy-revision" content="2026121904">
+    <meta name="mirstudy-release-note" content="КПВ и ВВП · Уроки 12–14 и 51.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -2323,8 +2323,11 @@ html:root .main .mg-hub{animation:none!important}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-20a3a151.js';
- if(!approved && prior && (!saved||['kpv181226-94da4177','re27191226-aa0dd121','restore191226-94da4177'].includes(saved))) {
+ let file='index-c3487bac.js';
+ if(!approved && prior && saved==='lesson191226-20a3a151'){
+   window.__msOffered={version:current,revision:Number(revision.content)};
+   meta.content=saved; revision.content='2026121903'; file='index-20a3a151.js';
+ }else if(!approved && prior && (!saved||['kpv181226-94da4177','re27191226-aa0dd121','restore191226-94da4177'].includes(saved))) {
    window.__msOffered={version:current,revision:Number(revision.content)};
    meta.content=saved==='restore191226-94da4177'?saved:'kpv181226-94da4177';
    revision.content=saved==='restore191226-94da4177'?'2026121902':'2026121810';
@@ -2355,12 +2358,12 @@ html:root .main .mg-hub{animation:none!important}
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
- if(file==='index-20a3a151.js'){
+ if(file==='index-c3487bac.js'){
   const load=(href,type)=>{
     const l=document.createElement('link');l.rel=type==='fetch'?'preload':'modulepreload';
     if(type==='fetch')l.as='fetch';l.crossOrigin='anonymous';l.href='./assets/'+href;document.head.append(l)
   };
-  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-7e4cef94.js','module');load('lessons-b3f0db2d.js','module')
+  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-d1b958c6.js','module');load('lessons-5a94f23f.js','module')
  }
  document.write('<script type="module" crossorigin src="./assets/'+file+'"><\/script>');
 })();
