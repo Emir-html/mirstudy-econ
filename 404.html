@@ -240,9 +240,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="plan201226-b25bf100">
-    <meta name="mirstudy-revision" content="2026122003">
-    <meta name="mirstudy-release-note" content="РЭ · Возвращено прежнее оформление уроков и открытое оглавление. План остаётся компактным.">
+    <meta name="mirstudy-release" content="variants-a3c3a39b">
+    <meta name="mirstudy-revision" content="2026122004">
+    <meta name="mirstudy-release-note" content="ВсОШ РЭ по вариантам · диагностика и независимая история.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -2323,7 +2323,11 @@ html:root .main .mg-hub{animation:none!important}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-b25bf100.js';
+ let file='index-a3c3a39b.js';
+ if(!approved && prior && saved==='plan201226-b25bf100'){
+   window.__msOffered={version:current,revision:Number(revision.content)};
+   meta.content=saved; revision.content='2026122003'; file='index-b25bf100.js';
+ }else 
  if(!approved && prior && saved==='compact201226-6330e7b6'){
    window.__msOffered={version:current,revision:Number(revision.content)};
    meta.content=saved; revision.content='2026122002'; file='index-6330e7b6.js';
@@ -2385,12 +2389,12 @@ html:root .main .mg-hub{animation:none!important}
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
- if(file==='index-b25bf100.js'){
+ if(file==='index-a3c3a39b.js'){
   const load=(href,type)=>{
     const l=document.createElement('link');l.rel=type==='fetch'?'preload':'modulepreload';
     if(type==='fetch')l.as='fetch';l.crossOrigin='anonymous';l.href='./assets/'+href;document.head.append(l)
   };
-  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-209b21be.js','module');load('lessons-76da7f40.js','module')
+  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-c07b28f5.js','module');load('lessons-76da7f40.js','module')
  }
  document.write('<script type="module" crossorigin src="./assets/'+file+'"><\/script>');
 })();
