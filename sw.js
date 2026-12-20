@@ -1,5 +1,5 @@
-const CACHE = "mirstudy-econ-kpv201226-e8273b32";
-const FILES = ["assets/elastic-prep-3bf57073.js", "index.html", "404.html", "assets/index-e8273b32.js", "assets/d0-answers-6fcdf22f.js", "assets/course-bbd1faa2.bin", "assets/study-aff5242d.js", "assets/lessons-76da7f40.js", "assets/navigation-41672a06.js", "assets/re11-warmup-16122602.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
+const CACHE = "mirstudy-econ-compact201226-6330e7b6";
+const FILES = ["assets/elastic-prep-3bf57073.js", "index.html", "404.html", "assets/index-6330e7b6.js", "assets/d0-answers-6fcdf22f.js", "assets/course-bbd1faa2.bin", "assets/study-67ec57fa.js", "assets/lessons-76da7f40.js", "assets/navigation-41672a06.js", "assets/re11-warmup-16122602.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
 
 
 // §12.5 · 14.12.2026. A downloaded release is not an accepted release.
