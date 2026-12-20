@@ -240,9 +240,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="compact201226-6330e7b6">
-    <meta name="mirstudy-revision" content="2026122002">
-    <meta name="mirstudy-release-note" content="РЭ · Текущее занятие на главной, компактная шапка урока и раскрывающееся содержание.">
+    <meta name="mirstudy-release" content="plan201226-b25bf100">
+    <meta name="mirstudy-revision" content="2026122003">
+    <meta name="mirstudy-release-note" content="РЭ · Возвращено прежнее оформление уроков и открытое оглавление. План остаётся компактным.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -2323,8 +2323,11 @@ html:root .main .mg-hub{animation:none!important}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-6330e7b6.js';
- if(!approved && prior && saved==='kpv201226-e8273b32'){
+ let file='index-b25bf100.js';
+ if(!approved && prior && saved==='compact201226-6330e7b6'){
+   window.__msOffered={version:current,revision:Number(revision.content)};
+   meta.content=saved; revision.content='2026122002'; file='index-6330e7b6.js';
+ }else if(!approved && prior && saved==='kpv201226-e8273b32'){
    window.__msOffered={version:current,revision:Number(revision.content)};
    meta.content=saved; revision.content='2026122001'; file='index-e8273b32.js';
  }else if(!approved && prior && saved==='lesson191226-790ac6aa'){
@@ -2382,12 +2385,12 @@ html:root .main .mg-hub{animation:none!important}
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
- if(file==='index-6330e7b6.js'){
+ if(file==='index-b25bf100.js'){
   const load=(href,type)=>{
     const l=document.createElement('link');l.rel=type==='fetch'?'preload':'modulepreload';
     if(type==='fetch')l.as='fetch';l.crossOrigin='anonymous';l.href='./assets/'+href;document.head.append(l)
   };
-  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-67ec57fa.js','module');load('lessons-76da7f40.js','module')
+  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-209b21be.js','module');load('lessons-76da7f40.js','module')
  }
  document.write('<script type="module" crossorigin src="./assets/'+file+'"><\/script>');
 })();
@@ -4298,12 +4301,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script>window.__msBootMotion?.()</script>
     <div id="root"></div>
 
-  <style id="ms-compact20">/* Scoped to the regional agenda and the first screen of an RE topic. */
+  <style id="ms-compact20">/* These selectors only affect the new programme and plan controls. */
 .ms-now.ms-track-home{margin-bottom:4px}
 .ms-now.ms-track-home>.rh-box{gap:7px;padding:8px 16px 5px}
 .ms-now .rh-cap{margin:0;letter-spacing:.08em;font-size:12px}
 .ms-now .rh-box>.rh-row{align-items:center;gap:4px 14px}
-.ms-now .rh-box>.rh-row .rh-simple,.ms-brief .ms-split .rh-simple{display:inline-flex;align-items:center;align-self:center;font-size:14px;min-height:40px;padding:0}
+.ms-now .rh-box>.rh-row .rh-simple{display:inline-flex;align-items:center;align-self:center;font-size:14px;min-height:40px;padding:0}
 .ms-now .rh-box h2{margin:0;font-size:clamp(20px,1.5vw + 14px,26px);line-height:1.24;overflow-wrap:anywhere;letter-spacing:-.02em}
 .ms-now .ms-meter{color:var(--text-muted);font-size:14px;display:flex;align-items:center;gap:12px;line-height:1.5;margin:2px 0 6px}
 .ms-now .ms-meter progress{flex:1 1 36px;min-width:28px;height:6px;max-width:100%;margin:0}
@@ -4312,64 +4315,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .ms-now .rh-row .rh-btn.primary{font-size:15px;min-height:44px;flex:1 1 140px}
 .ms-now .rh-box>.rh-row:last-child{padding-bottom:10px}
 .ms-now .ms-agenda{border:0;background:none;margin:0;padding:0}
-.ms-now .ms-agenda summary,.ms-brief .ms-show{display:flex;align-items:center;gap:9px;min-height:42px;font:600 14px/1.35 var(--font);cursor:pointer;list-style:none;padding:0}
+.ms-now .ms-agenda summary{display:flex;align-items:center;gap:9px;min-height:42px;font:600 14px/1.35 var(--font);cursor:pointer;list-style:none;padding:0}
 .ms-now .ms-agenda summary::-webkit-details-marker{display:none}
-.ms-now .ms-agenda summary:after,.ms-brief .ms-show:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);margin-right:3px;transition:transform .2s ease}
-.ms-now .ms-agenda[open] summary:after,.ms-brief .ms-show[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.ms-now .ms-agenda summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);margin-right:3px;transition:transform .2s ease}
+.ms-now .ms-agenda[open] summary:after{transform:translateY(2px) rotate(225deg)}
 .ms-now .ms-time{color:var(--text-muted);font-weight:500;margin-left:auto}
 .ms-now .ms-agenda .rh-btn{display:flex;align-items:center;text-align:left;gap:10px;width:100%;padding:5px 0;min-height:44px;font-size:14px;line-height:1.4}
 .ms-now .ms-agenda .rh-muted{border-top:1px solid var(--border);padding:10px 0 7px;font-size:13px}
-.ms-compact .page-head.ms-topic-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 12px;margin:0 0 10px}
-:root.in-tg .ms-compact .page-head.ms-topic-top{grid-template-columns:0 minmax(0,1fr) auto;column-gap:0}
-:root.in-tg .ms-compact .ms-topic-top .kicker{margin-right:12px}
-.ms-compact .ms-topic-top .kicker{grid-column:2;color:var(--teal);margin:0;overflow-wrap:anywhere}
-.ms-compact .ms-topic-top h1{grid-column:1/-1;margin:2px 0 0;line-height:1.22;letter-spacing:-.02em;overflow-wrap:anywhere}
-.ms-compact .ms-schedule{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:14px;line-height:1.45}
-.ms-compact .ms-length{white-space:nowrap}
-.ms-compact .ms-schedule .plan-hint.ms-today{display:flex;max-width:100%;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:0 0 0 auto;padding:0 0 0 10px;gap:2px 6px;font-size:14px;line-height:1.4;font-weight:600;background:var(--sage-soft);color:var(--sage);border:0;border-radius:14px;min-width:0}
-.ms-compact .ms-today.done{padding-right:10px!important}
-.ms-compact .ms-today span{display:inline-flex;align-items:center;gap:5px;min-height:34px}
-.ms-compact .ms-today .btn{min-height:40px;font-size:14px;padding:0 10px 0 5px;gap:4px;background:none;color:inherit}
-.ms-compact>.pills{margin-bottom:14px!important}
-.ms-compact .lesson .bz-head.ms-brief{margin:0;padding:0;box-shadow:none;background:none;border:0;border-radius:0;color:inherit;min-width:0;overflow:visible}
-.ms-compact .ms-brief .ms-goal{font-size:16px;line-height:1.48;color:inherit;margin:0 0 2px}
-.ms-compact .ms-tools{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
-.ms-compact .ms-index{min-width:0;border:0;margin:0;padding:0;background:none;border-radius:0}
-.ms-compact .ms-show{margin-inline-end:auto;color:var(--mg-active,var(--teal))}
-.ms-compact .ms-index[hidden]{display:none}
-@media (min-width:560px){.ms-compact .ms-tools{gap:0 22px}.ms-compact .ms-schedule .plan-hint.ms-today{margin-left:10px}}
-.ms-compact .ms-brief .ms-tools button{color:var(--mg-active,var(--teal));font:600 14px/1.35 var(--font);display:inline-flex;align-items:center;min-height:42px;padding:0;margin-block:0;text-align:left}
-.ms-compact .ms-split.rh{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:0 12px;flex-wrap:wrap}
-.ms-compact .ms-split.rh .rh-muted{font-size:14px}
-.ms-compact .ms-index .why{margin:10px 0;font-size:16px;line-height:1.5}
-.ms-compact .ms-index .bz-head-grid{margin:12px 0 6px}
-.ms-compact .ms-index ol li.ms-jump{min-height:36px;font-size:16px}
-.ms-now summary:focus-visible,.ms-compact .ms-brief :is(summary,button,a):focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:6px}
-@media (hover:hover){
- .ms-now .ms-agenda summary:hover,.ms-compact .ms-brief :is(summary,button):hover{text-decoration:underline;text-underline-offset:4px}
- .ms-compact .ms-today .btn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
-}
-@media (prefers-reduced-motion:reduce){.ms-now .ms-agenda summary:after,.ms-compact .ms-show:after{transition:none}}
-@media (max-width:440px){.ms-compact .ms-schedule .plan-hint.ms-today{margin:0;flex:1 0 auto;max-width:100%}}
+.plan-hint.ms-today{display:flex;max-width:100%;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:0 0 14px;padding:0 0 0 10px;gap:2px 6px;font-size:14px;line-height:1.4;font-weight:600;background:var(--sage-soft);color:var(--sage);border:0;border-radius:14px;width:fit-content;min-width:0}
+.plan-hint.ms-today.done{padding-right:10px!important}
+.plan-hint.ms-today span{display:inline-flex;align-items:center;gap:5px;min-height:34px}
+.plan-hint.ms-today .btn{min-height:40px;font-size:14px;padding:0 10px 0 5px;gap:4px;background:none;color:inherit}
+
+.ms-now summary:focus-visible,.rh.ms-plan-strip .rh-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:6px}
+.rh.ms-guide.ms-plan-strip{display:block;background:none;border:0;margin:0 0 12px;padding:0}
+.rh.ms-plan-strip .rh-row{align-items:center;gap:0 8px;flex-wrap:wrap}
+.rh.ms-plan-strip .rh-btn.rh-simple{display:inline-flex;align-items:center;min-height:40px;padding:0;font-size:14px}
+.rh.ms-plan-strip .ms-plan-info{gap:7px;color:var(--text-muted)}
+.rh.ms-plan-strip .ms-plan-info:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);margin-right:3px;transition:transform .2s ease}
+.rh.ms-plan-strip .ms-plan-info[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.rh.ms-plan-strip [hidden]{display:none}
+@media (hover:hover){.ms-now .ms-agenda summary:hover,.rh.ms-plan-strip .rh-btn:hover{text-decoration:underline;text-underline-offset:4px}.plan-hint.ms-today .btn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}}
+@media (prefers-reduced-motion:reduce){.ms-now .ms-agenda summary:after,.rh.ms-plan-strip .ms-plan-info:after{transition:none}}
+@media (max-width:440px){.plan-hint.ms-today{width:100%}}
 @media (max-width:375px){
  .ms-now.ms-track-home>.rh-box{padding-inline:13px}
  .ms-now .rh-box>.rh-row{gap:3px 9px}
-
- .ms-compact .ms-tools{gap:0 8px}
- .ms-compact .ms-brief .ms-tools button,.ms-compact .ms-show{font-size:13.5px}
 }
-@media (max-width:354px){
- .ms-compact .ms-tools .ms-show{flex-basis:100%}
- .ms-compact .ms-topic-top .kicker{letter-spacing:.065em}
- .ms-now .rh-box>.rh-row .rh-simple{font-size:13px}
-}
-
-
-/* Preserve a free strip for the Telegram controls when jumping to a task. */
-.ms-compact .lesson [id^="re-"],.ms-compact #rh-drill{scroll-margin-top:calc(68px + var(--safe-t,0px))}
-@media (max-width:560px){
- .ms-compact .ms-index .bz-head-grid{padding-inline-start:20px}
- .ms-compact .lesson .k3-check :is(.bz-card-body,.bz-card-head){padding-inline-start:20px}
-}
+@media (max-width:354px){.ms-now .rh-box>.rh-row .rh-simple{font-size:13px}.rh.ms-plan-strip .rh-btn.rh-simple{font-size:13px}}
 </style></body>
 </html>
