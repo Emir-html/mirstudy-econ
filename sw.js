@@ -1,5 +1,5 @@
-const CACHE = "mirstudy-econ-variants-ca0b9660";
-const FILES = ["assets/elastic-prep-3bf57073.js", "index.html", "404.html", "assets/index-ca0b9660.js", "assets/d0-answers-6fcdf22f.js", "assets/course-bbd1faa2.bin", "assets/vr-engine-591106bb.js", "assets/vr-track-d8140969.js", "assets/vr-solved-96c3b654.js", "assets/study-24dbb7ab.js", "assets/lessons-3a282e15.js", "assets/navigation-41672a06.js", "assets/re11-warmup-16122602.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
+const CACHE = "mirstudy-econ-variants-84cb9639";
+const FILES = ["assets/elastic-prep-3bf57073.js", "index.html", "404.html", "assets/index-84cb9639.js", "assets/d0-answers-6fcdf22f.js", "assets/course-bbd1faa2.bin", "assets/vr-engine-591106bb.js", "assets/vr-track-d8140969.js", "assets/vr-solved-96c3b654.js", "assets/study-24dbb7ab.js", "assets/lessons-3a282e15.js", "assets/navigation-41672a06.js", "assets/re11-warmup-16122602.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
 
 
 // §12.5 · 14.12.2026. A downloaded release is not an accepted release.

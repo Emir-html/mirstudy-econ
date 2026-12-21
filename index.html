@@ -240,9 +240,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="variants-ca0b9660">
-    <meta name="mirstudy-revision" content="2026122102">
-    <meta name="mirstudy-release-note" content="РЭ · Добавили разборы всех девяти вариантов по рынку, эластичности и КПВ.">
+    <meta name="mirstudy-release" content="variants-84cb9639">
+    <meta name="mirstudy-revision" content="2026122103">
+    <meta name="mirstudy-release-note" content="В практике можно выйти из тренировки на любом вопросе. Проверенные ответы сохраняются.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -2323,8 +2323,11 @@ html:root .main .mg-hub{animation:none!important}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-ca0b9660.js';
- if(!approved && prior && saved==='variants-73e749b9'){
+ let file='index-84cb9639.js';
+ if(!approved && prior && saved==='variants-ca0b9660'){
+   window.__msOffered={version:current,revision:Number(revision.content)};
+   meta.content=saved; revision.content='2026122102'; file='index-ca0b9660.js';
+ }else if(!approved && prior && saved==='variants-73e749b9'){
    window.__msOffered={version:current,revision:Number(revision.content)};
    meta.content=saved; revision.content='2026122101'; file='index-73e749b9.js';
  }else if(!approved && prior && saved==='variants-069e48bf'){
@@ -2398,7 +2401,7 @@ html:root .main .mg-hub{animation:none!important}
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
- if(file==='index-ca0b9660.js'){
+ if(file==='index-84cb9639.js'){
   const load=(href,type)=>{
     const l=document.createElement('link');l.rel=type==='fetch'?'preload':'modulepreload';
     if(type==='fetch')l.as='fetch';l.crossOrigin='anonymous';l.href='./assets/'+href;document.head.append(l)
@@ -4337,6 +4340,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .ms-paper-lesson .msn .msn-fig{min-width:0;display:block;margin:0 auto}
 .ms-paper-lesson .msn .msn-fig svg{min-width:0;max-width:100%;width:100%;height:auto}
 .ms-paper-lesson .ms-example-doc .ms-paper-box>.rh-muted:first-child{width:100%;aspect-ratio:var(--ms-ratio,auto);max-height:min(340px,40dvh)}
+
+.quiz-top.ms-practice-top{flex-wrap:wrap;row-gap:6px}
+.ms-practice-top .ms-practice-exit{min-height:44px;flex-shrink:0}
+@media(max-width:680px){
+  .quiz-top.ms-practice-top .kicker{order:-2;flex:1 1 calc(100% - 102px)}
+  .ms-practice-top .ms-practice-exit{order:-1}
+}
 </style></head>
   <body>
 <script>window.__msBootMotion?.()</script>
