@@ -240,9 +240,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="variants-73e749b9">
-    <meta name="mirstudy-revision" content="2026122101">
-    <meta name="mirstudy-release-note" content="РЭ · Обновили уроки 12–61 и добавили калькулятор в диагностику и варианты.">
+    <meta name="mirstudy-release" content="variants-ca0b9660">
+    <meta name="mirstudy-revision" content="2026122102">
+    <meta name="mirstudy-release-note" content="РЭ · Добавили разборы всех девяти вариантов по рынку, эластичности и КПВ.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -2323,8 +2323,11 @@ html:root .main .mg-hub{animation:none!important}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-73e749b9.js';
- if(!approved && prior && saved==='variants-069e48bf'){
+ let file='index-ca0b9660.js';
+ if(!approved && prior && saved==='variants-73e749b9'){
+   window.__msOffered={version:current,revision:Number(revision.content)};
+   meta.content=saved; revision.content='2026122101'; file='index-73e749b9.js';
+ }else if(!approved && prior && saved==='variants-069e48bf'){
    window.__msOffered={version:current,revision:Number(revision.content)};
    meta.content=saved; revision.content='2026122005'; file='index-069e48bf.js';
  }else if(!approved && prior && saved==='variants-a3c3a39b'){
@@ -2395,12 +2398,12 @@ html:root .main .mg-hub{animation:none!important}
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
- if(file==='index-73e749b9.js'){
+ if(file==='index-ca0b9660.js'){
   const load=(href,type)=>{
     const l=document.createElement('link');l.rel=type==='fetch'?'preload':'modulepreload';
     if(type==='fetch')l.as='fetch';l.crossOrigin='anonymous';l.href='./assets/'+href;document.head.append(l)
   };
-  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-c7f0d3eb.js','module');load('lessons-3a282e15.js','module')
+  load('course-bbd1faa2.bin','fetch');load('navigation-41672a06.js','module');load('study-24dbb7ab.js','module');load('lessons-3a282e15.js','module')
  }
  document.write('<script type="module" crossorigin src="./assets/'+file+'"><\/script>');
 })();
@@ -4321,6 +4324,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-width:350px){
   .ms-re-course .ms-kpv-grid .ms-kpv-expression>.ms-v11-inline-frac{max-width:calc(100% - 2.2em)}
 }
+</style><style>.ms-paper-lesson .msn-inline{font-size:1.08em;display:inline-block;max-width:100%;padding:2px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;vertical-align:middle}
+.ms-paper-lesson math{font-family:MSNotesMath,'Latin Modern Math','STIX Two Math',math,serif;font-weight:400;font-style:normal;color:inherit;white-space:nowrap;line-height:normal}
+.ms-paper-lesson .ms-walk-section{color:inherit;font:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.ms-paper-lesson .ms-walk-section:hover{text-decoration:underline}
+.ms-paper-lesson .ms-walk-up{text-align:right}
+.ms-paper-lesson [id^="sub-"]{scroll-margin-top:calc(68px + env(safe-area-inset-top))}
+.ms-paper-lesson .ms-kpv-sub,.ms-paper-lesson .ms-example-doc small{display:block;margin-top:.4em}
+.ms-paper-lesson .cond table{font:inherit;width:100%;text-align:left;margin:.6em 0}
+.ms-paper-lesson .msn{width:100%;min-width:0;max-width:480px;margin:12px auto}
+
+.ms-paper-lesson .msn .msn-fig{min-width:0;display:block;margin:0 auto}
+.ms-paper-lesson .msn .msn-fig svg{min-width:0;max-width:100%;width:100%;height:auto}
+.ms-paper-lesson .ms-example-doc .ms-paper-box>.rh-muted:first-child{width:100%;aspect-ratio:var(--ms-ratio,auto);max-height:min(340px,40dvh)}
 </style></head>
   <body>
 <script>window.__msBootMotion?.()</script>
