@@ -1,5 +1,5 @@
-const CACHE = "mirstudy-econ-variants-1b014039";
-const FILES = ["assets/elastic-prep-3bf57073.js", "index.html", "404.html", "assets/index-1b014039.js", "assets/d0-answers-6fcdf22f.js", "assets/course-bbd1faa2.bin", "assets/vr-engine-591106bb.js", "assets/vr-track-d8140969.js", "assets/vr-solved-96c3b654.js", "assets/study-dda2d155.js", "assets/lessons-912d6cc5.js", "assets/navigation-41672a06.js", "assets/re11-warmup-16122602.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
+const CACHE = "mirstudy-econ-variants-30efb8e2";
+const FILES = ["assets/elastic-prep-3bf57073.js", "index.html", "404.html", "assets/index-30efb8e2.js", "assets/atrium-42263ded.js", "assets/d0-answers-6fcdf22f.js", "assets/course-bbd1faa2.bin", "assets/vr-engine-591106bb.js", "assets/vr-track-d8140969.js", "assets/vr-solved-96c3b654.js", "assets/study-dda2d155.js", "assets/lessons-912d6cc5.js", "assets/navigation-41672a06.js", "assets/re11-warmup-16122602.js", "assets/index-c2824091.css", "favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "manifest.webmanifest", "tg-web-app.js", "re11-diagnostic.html"];
 
 
 // §12.5 · 14.12.2026. A downloaded release is not an accepted release.
@@ -294,7 +294,7 @@ self.addEventListener("fetch",event=>{
  const rel=u.pathname.slice(new URL(self.registration.scope).pathname.length);
  const file=rel||"index.html";if(file==="preview-re.html"||file==="MirStudy-AB.jpg")return;
  // Keep the pinned bundle available offline until the reader accepts the release.
- const bundle=/^assets\/(?:index-[0-9a-f]{8}|study-[0-9a-f]{8}|elastic-prep-[0-9a-f]{8}|lessons-[0-9a-f]{8}|re11-warmup-\d+|navigation-\d+-[0-9a-f]{8})\.js$/.test(file);
+ const bundle=/^assets\/(?:atrium-[0-9a-f]{8}|index-[0-9a-f]{8}|study-[0-9a-f]{8}|elastic-prep-[0-9a-f]{8}|lessons-[0-9a-f]{8}|re11-warmup-\d+|navigation-\d+-[0-9a-f]{8})\.js$/.test(file);
  if(!FILES.includes(file)&&!bundle&&req.mode!=="navigate")return;
  event.respondWith((async()=>{
   const selected=await choice()||CACHE;
