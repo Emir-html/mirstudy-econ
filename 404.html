@@ -240,9 +240,9 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="variants-a2b2519a">
-    <meta name="mirstudy-revision" content="2026122401">
-    <meta name="mirstudy-release-note" content="ВсОШ · Подготовка к РЭ 2027: 27 занятий по новой программе.">
+    <meta name="mirstudy-release" content="variants-1d33e974">
+    <meta name="mirstudy-revision" content="2026122406">
+    <meta name="mirstudy-release-note" content="ВсОШ · Подготовка к РЭ 2027: читабельное учебное оформление.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
 (function(){
@@ -2323,8 +2323,11 @@ html:root .main .mg-hub{animation:none!important}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-a2b2519a.js';
- if(!approved && prior && saved==='variants-30efb8e2'){
+ let file='index-1d33e974.js';
+ if(!approved && prior && saved==='variants-a2b2519a'){
+   window.__msOffered={version:current,revision:Number(revision.content)};
+   meta.content=saved; revision.content='2026122401'; file='index-a2b2519a.js';
+ }else if(!approved && prior && saved==='variants-30efb8e2'){
    window.__msOffered={version:current,revision:Number(revision.content)};
    meta.content=saved; revision.content='2026122202'; file='index-30efb8e2.js';
  }else if(!approved && prior && saved==='variants-1b014039'){
@@ -2410,7 +2413,7 @@ html:root .main .mg-hub{animation:none!important}
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
- if(file==='index-a2b2519a.js'){
+ if(file==='index-1d33e974.js'){
   const load=(href,type)=>{
     const l=document.createElement('link');l.rel=type==='fetch'?'preload':'modulepreload';
     if(type==='fetch')l.as='fetch';l.crossOrigin='anonymous';l.href='./assets/'+href;document.head.append(l)
@@ -4363,6 +4366,166 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* Pilot 0.6: compact expanded content, no change to grid tiles */
 .ms-re27-formula .pilot-fx-detail{gap:8px;margin-top:9px;padding-top:9px}.ms-re27-formula .pilot-fx-detail .pilot-fx-use b{color:var(--pilot-accent);font-weight:700}.ms-re27-formula .pilot-fx-detail .pilot-fx-terms{font-size:13px;color:var(--text-muted)}.ms-re27-formula .pilot-fx-detail .bz-card-body{gap:6px;padding:10px 12px}.ms-re27-formula .pilot-fx-detail .bz-card-head{padding:9px 12px}.ms-re27-formula .pilot-fx-detail .bz-steps{gap:5px;margin:0}.ms-re27-formula .pilot-fx-detail .bz-check-note{margin:0}.ms-re27-formula .pilot-fx-detail .pilot-fx-result:empty{display:none}
 
+
+.ms-re27-formula{padding-inline:16px!important}.ms-re27-formula>.pilot-formula-head{display:flex;align-items:center;gap:12px;padding:13px 0!important;list-style:none!important;min-width:0}.ms-re27-formula>.pilot-formula-head::marker{content:''}.ms-re27-formula>.pilot-formula-head::-webkit-details-marker{display:none}.ms-re27-formula .pilot-formula-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:var(--teal-soft);color:var(--teal);font:700 19px/1 var(--mono);border:1px solid color-mix(in srgb,var(--teal) 25%,var(--border))}.ms-re27-formula .pilot-formula-title{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.ms-re27-formula .pilot-formula-title strong{font-size:15px;line-height:1.35;color:var(--text)}.ms-re27-formula .pilot-formula-title small{font-size:12px;line-height:1.35;color:var(--muted);font-weight:500;overflow-wrap:anywhere}.ms-re27-formula .pilot-formula-chevron{flex:none;color:var(--teal);transition:transform .18s ease}.ms-re27-formula[open] .pilot-formula-chevron{transform:rotate(180deg)}.ms-re27-formula[open]>.pilot-formula-head{border-bottom:1px solid var(--border)}.ms-re27-formula>.pilot-formula-head:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}.ms-re27-formula .pilot-formula-sheet{padding:10px 0 14px!important;border:0!important;box-shadow:none!important;background:transparent!important}
+.ms-re27-formula .pilot-formula-sheet .msl10v8-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:480px){.ms-re27-formula .pilot-formula-sheet .msl10v8-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+.ms-re27-outline-link{font:inherit;text-align:left;color:inherit;background:transparent;border:0;padding:0;cursor:pointer}.ms-re27-outline-link:hover,.ms-re27-outline-link:focus-visible{color:var(--amber);text-decoration:underline}.ms-re27-mini input.bz-q-input{display:block!important;box-sizing:border-box!important;min-height:44px!important;height:44px!important;max-height:48px!important;align-self:start!important;padding-block:8px!important}.ms-re27-mini .bz-card-body{gap:8px}
+[id^="ms-re27-p21-"][id$="gate"],#ms-re27-p21-e-gate-w{scroll-margin-top:96px}
+
+/* RE27 only. Fractions use the existing MSL10V8 structure. */
+.re27-math{white-space:normal;min-width:0;max-width:100%;overflow-wrap:break-word;word-break:normal;letter-spacing:normal}
+.re27-math a{overflow-wrap:anywhere}
+.re27-math .re27-atom,.re27-math .re27-sign,.re27-display{font-family:"Cambria Math",Georgia,"Times New Roman",serif;font-weight:400;font-variant-numeric:lining-nums;color:inherit}
+.re27-math .re27-atom,.re27-math .re27-sign{white-space:nowrap;line-height:1.4;overflow-wrap:normal}
+.re27-math .re27-atom.re27-flow{white-space:normal}
+/* Allow a grouped expression to wrap at real mathematical breakpoints, not inside a fraction. */
+@media (max-width:480px){.re27-math .re27-atom:has(>wbr){white-space:normal}.re27-math .re27-frac .re27-atom:has(>wbr){white-space:nowrap}}
+.re27-math .re27-symbol{font:italic 400 1em/normal "Cambria Math",Georgia,"Times New Roman",serif;letter-spacing:0;padding:0;white-space:nowrap}
+.re27-math .re27-opname,.re27-math .re27-sign{font-style:normal}
+.re27-math .re27-bin{margin-inline:.16em}
+.re27-math sub,.re27-math sup,.re27-math .re27-symbol :is(sub,sup){position:static;font-family:inherit;font-size:.73em;line-height:0;letter-spacing:0;font-style:normal}
+.re27-math sub{vertical-align:sub}.re27-math sup{vertical-align:super}
+.re27-math .re27-scripts{display:inline-grid;vertical-align:middle;line-height:1;margin-inline-start:.04em}
+.re27-math .re27-scripts :is(sup,sub){grid-column:1;line-height:.96;text-align:left}
+.re27-math .re27-frac{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:stretch;white-space:nowrap;text-align:center;line-height:1.16;font-style:normal;margin:.12em .08em;font-size:.94em}
+.re27-math .re27-frac>span{display:block;white-space:nowrap;overflow-wrap:normal;padding:.08em .15em}
+.re27-math .re27-frac>span:first-child{border-bottom:1px solid currentColor}
+.re27-math .re27-frac:has(>span>.re27-atom>.re27-frac)>span{padding:.14em .32em}
+.re27-math .re27-frac :is(.re27-atom,.re27-sign){line-height:1.18}
+.re27-math sup:has(.re27-frac){display:inline-block;vertical-align:super;line-height:1}
+.re27-math sup .re27-frac{margin:0 .04em .25em;font-size:1em}
+.re27-math sub:has(.re27-frac){display:inline-block;vertical-align:sub;line-height:1}
+.re27-math sub .re27-frac{margin:.25em .04em 0;font-size:1em}
+.re27-math .re27-symbol .re27-scripts :is(sup,sub),#prep-formulas.fx-conspect .re27-math .re27-scripts :is(sub,sup){line-height:1;vertical-align:baseline}
+#prep-formulas.fx-conspect .re27-math sup:has(.re27-frac){line-height:1;vertical-align:super}
+#prep-formulas.fx-conspect .re27-math sub:has(.re27-frac){line-height:1;vertical-align:sub}
+#prep-formulas.fx-conspect .re27-math .re27-opname{font-style:normal}
+
+/* RE27 only. MathPlot layout with the chart as the single surface. */
+figure.ms-re27-plot{margin:16px auto;min-width:0;max-width:560px;width:100%;overflow-wrap:anywhere}
+.ms-re27-plot .re27-plot-name{display:block;color:var(--text);font-size:15px;line-height:1.5;margin:0 0 8px}
+.ms-re27-plot>svg{display:block;width:100%;height:auto;background:var(--surface);border:1px solid var(--border);border-radius:14px;font:12px var(--mono)}
+.ms-re27-plot text{font-family:var(--mono);font-size:12px}
+.ms-re27-plot .re27-plot-tag{font-weight:700;fill:var(--text);paint-order:stroke;stroke-width:3px;stroke-linejoin:round;stroke:var(--surface)}
+.ms-re27-plot .re27-plot-legend{display:flex;flex-flow:row wrap;gap:4px 16px;justify-content:center;list-style:none;padding:0;margin:9px 0 0;color:var(--text);font-size:13px;line-height:1.5}
+.ms-re27-plot .re27-plot-legend>li{padding:0;margin:0;display:flex;align-items:center;gap:6px;min-width:0}
+.ms-re27-plot .re27-plot-legend>li::before{display:none}
+.ms-re27-plot .re27-plot-swatch{flex:0 0 20px;display:inline-block;border-radius:2px}
+.ms-re27-plot .re27-plot-swatch.is-fill{height:10px;border:1px solid currentColor}
+figure.ms-re27-plot>figcaption{margin:6px auto 0;color:var(--text-muted);font-size:13px;line-height:1.55;text-wrap:pretty;text-align:center}
+.ms-re27-plot .re27-plot-legend>li{width:max-content;max-width:100%;overflow-wrap:normal;word-break:normal}
+.ms-re27-plot .re27-plot-swatch{width:20px;min-width:20px}
+.ms-re27-plot .re27-plot-legend>li>span:last-child{min-width:min-content;overflow-wrap:normal;word-break:normal}
+
+/* RE27. Only course-owned instances are in scope. */
+.re27-head .why{margin:10px 0 0;text-wrap:pretty}
+.re27-block,.re27-set,.re27-prompt,.re27-lock,.re27-eq,.re27-eq>*,.re27-actions,.re27-field,.re27-field>*{min-width:0;max-width:100%;scroll-margin-top:80px}
+.re27-block>.re27-block+.re27-block{margin-top:14px}
+.re27-prose .lb-p.ms-intro-theory{margin:0;line-height:1.62;background:none;border:0;padding:0;text-wrap:pretty}
+.re27-prose .lb-p+.lb-p{margin-top:9px}
+.re27-prose .lb-p strong{font-weight:680}
+.re27-block .bz-card-head,.re27-set .bz-card-head{flex-wrap:wrap;row-gap:7px;min-width:0}
+.re27-set .bz-card-head .lvl,.re27-block .bz-card-head .lvl{white-space:normal;overflow-wrap:anywhere;letter-spacing:0;text-align:left;line-height:1.4;font:500 12px/1.45 var(--font);text-transform:none;color:var(--text-muted)}
+.re27-block .bz-card.ex .bz-card-head .ttl{flex:1 1 175px;line-height:1.4;min-width:0;text-wrap:balance}
+.re27-block :is(.ms-step,.ms-step-l,.ms-step-h,.why,.cond){overflow-wrap:anywhere;max-width:100%;min-width:0}
+.re27-block .ms-step-l{margin-top:2px;line-height:1.6}
+.re27-block .ms-step-l .re27-math{font-size:1.05em}
+.re27-block .bz-steps .why{line-height:1.5;margin-top:3px}
+.re27-block .bz-steps .ms-step-h{line-height:1.4}
+.re27-block .bz-steps .re27-frac{margin-block:4px}
+.re27-set{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.re27-set>.bz-card{margin:0}
+.re27-set>.re27-prompt>.bz-card-body{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.re27-set .re27-prompt .bz-card-body>.cond{margin:0;line-height:1.6}
+.re27-field{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.re27-field>*{grid-column:1/-1}
+.re27-field>.re27-label{grid-column:1;grid-row:1;color:var(--text);font-size:14px;font-weight:600;line-height:1.43;overflow-wrap:anywhere}
+.re27-label .muted{font-size:13px;font-weight:450}
+.re27-skip,.re27-flag{display:inline-flex;align-items:center;gap:6px;min-height:28px;cursor:pointer;color:var(--text-muted);font-size:13px;line-height:1.35}
+.re27-field>.re27-skip{grid-column:2;grid-row:1;justify-self:end;font-size:12px}
+.re27-field.skipped>.re27-skip{color:var(--rust)}
+.re27-field.skipped :is(textarea,input[type=text]){opacity:.65}
+.re27-field>input,.re27-field>textarea{box-sizing:border-box;width:100%;font-size:16px}
+.re27-field>textarea{line-height:1.5;font-family:var(--font);min-height:80px}
+.re27-field input[type=checkbox],.re27-actions input[type=checkbox]{accent-color:var(--teal);width:15px;height:15px;margin:0}
+.re27-actions{display:flex;flex-flow:row wrap;gap:6px 16px;align-items:center;padding:0 3px 4px}
+.re27-actions>.bz-q-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%;margin:0}
+.re27-actions>.bz-q-actions>.muted{font-size:13px}
+.re27-actions>.bz-q-actions>.btn{min-height:42px}
+.re27-set .re27-final-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.re27-final-head .tg{color:var(--amber);font-size:15px;font-weight:700}
+.re27-final-head .muted{font-size:13px}
+.re27-set.bz-final>.btn{justify-self:start;min-height:42px}
+.re27-field .bz-q-opt{display:flex;gap:10px;width:100%;height:auto;min-height:44px;white-space:normal;align-items:center;text-align:left;line-height:1.45;overflow-wrap:anywhere;padding:10px 12px;cursor:pointer}
+.re27-field .bz-q-opt .mk{flex:none}
+.re27-field .bz-q-opts{display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}
+.re27-field .bz-q-opt.on{color:var(--teal);background:var(--teal-soft);border-color:var(--teal)}
+.re27-set :focus-visible,.ms-re27-formula :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.re27-table{max-width:100%;overflow:auto;container-name:re27table;container-type:inline-size}
+.re27-table table{border-collapse:separate;border-spacing:0;text-align:center;width:100%;border:1px solid var(--border);border-radius:14px;overflow:hidden;font:500 14px/1.5 var(--font);background:var(--surface);font-variant-numeric:tabular-nums}
+.re27-table caption{text-align:start;font-weight:650;font-size:15px;padding:0 0 8px}
+.re27-table th,.re27-table td{padding:9px 10px;overflow-wrap:anywhere}
+.re27-table th{font-weight:650}
+.re27-table thead th{background:var(--teal-soft);color:var(--teal)}
+.re27-table tbody :is(td,th){border-top:1px solid var(--border)}
+.re27-table tr>:first-child{text-align:left}
+@container re27table (max-width:395px){.re27-table :is(td,th){padding:8px 5px;font-size:13px}}
+/* Don't leak legacy sheet overrides into the pilot grid, buttons or type. */
+#prep-formulas.fx-conspect.ms-re27-formula{padding:0 15px!important;display:revert!important}
+#prep-formulas.fx-conspect.ms-re27-formula>.pilot-formula-head{cursor:pointer;min-height:64px}
+#prep-formulas.fx-conspect.ms-re27-formula .msl10v8-name:after{content:none!important}
+#prep-formulas.fx-conspect.ms-re27-formula .msl10v8-grid{gap:16px 24px;padding-bottom:5px}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item{border-top:0;padding:10px 0 0;min-width:0}
+#prep-formulas.fx-conspect.ms-re27-formula .msl10v8-name{font-size:16px;cursor:pointer;padding-right:32px;text-wrap:pretty;overflow-wrap:anywhere}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item[data-edge=left]:not(.is-expanded) .msl10v8-name{padding:0 0 0 32px}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item .msl10v8-equations{padding:7px 0;min-height:0;gap:6px;max-width:100%;display:block}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item .msl10v8-note{color:var(--text-muted);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#prep-formulas.fx-conspect.ms-re27-formula .msl10v8-line,.re27-eq .msl10v8-equations .msl10v8-line,.ms-re27-formula .msl10v8-line{display:block;font:400 18px/1.52 var(--fx-font,Georgia),serif;letter-spacing:normal;white-space:normal;width:auto;max-width:100%;min-width:0;overflow-wrap:anywhere}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-handle,.ms-re27-formula .pilot-fx-handle{display:grid;place-items:center;min-height:28px;min-width:24px;top:7px;color:var(--pilot-accent);background:var(--pilot-tint);border:1px solid color-mix(in srgb,var(--pilot-accent) 24%,var(--border));font:600 19px/1 var(--font);cursor:ew-resize}
+#prep-formulas.fx-conspect.ms-re27-formula .is-expanded .pilot-fx-handle{right:0;cursor:pointer;border-radius:10px}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-detail button.btn{padding:10px 14px;display:inline-flex;justify-content:center;min-width:0;max-width:100%;height:auto;white-space:normal;line-height:1.4;border-radius:13px;font-size:14px;overflow-wrap:anywhere;text-align:center;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-detail button.btn-primary{background:var(--teal);color:var(--paper)}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-detail .bz-q-opt{padding:8px 10px;border:1px solid var(--border);border-radius:11px}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-detail .bz-q-opt.on{background:var(--teal-soft);border-color:var(--teal)}
+.ms-re27-formula .pilot-fx-detail>*{min-width:0}
+.ms-re27-formula .pilot-fx-detail :is(.why,.muted){font-size:13px;line-height:1.55;color:var(--text-muted)}
+.re27-eq .msl10v8-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,252px),1fr));min-width:0}
+.re27-eq .msl10v8-item{max-width:100%;min-width:0}
+.re27-eq .msl10v8-equations{display:block;max-width:100%;min-width:0}
+.re27-eq .msl10v8-note{overflow-wrap:anywhere}
+@container conspect (max-width:546px){
+ #prep-formulas.fx-conspect.ms-re27-formula .msl10v8-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ #prep-formulas.fx-conspect.ms-re27-formula .msl10v8-item+.msl10v8-item{border-top:1px solid var(--border);padding-top:14px}
+ #prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item[data-edge=left]:not(.is-expanded) .msl10v8-name{padding:0 36px 0 0}
+ #prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item .pilot-fx-handle{right:0!important;left:auto!important;border-radius:10px;width:32px;height:32px;cursor:pointer}
+}
+@media(max-width:480px){.re27-actions>.bz-q-actions .btn{flex:1 0 112px}.re27-field>.re27-label{font-size:13.5px}.re27-field .re27-skip{font-size:12px}}
+.re27-prose .lb-p{margin:0;font-size:16px;line-height:1.62;background:none;border:0;padding:0;text-wrap:pretty}
+.re27-set .re27-prompt .bz-card-head>.tg{color:var(--text)!important;background:var(--surface)!important;border:1px solid var(--border)}
+.re27-set .bz-card-head .lvl{color:var(--text)}
+.re27-head ol .ms-re27-outline-link{line-height:1.5;min-height:30px}
+.re27-block>.bz-card>.bz-card-head{row-gap:7px;line-height:1.5}
+.re27-block .bz-card>.bz-card-body>p.muted{line-height:1.45}
+.re27-block .btn,.re27-set .btn,.re27-tests .btn{min-height:44px;white-space:normal;height:auto}
+#prep-formulas.fx-conspect.ms-re27-formula .ms-re27-mini button.btn{min-height:44px;max-height:48px}
+#prep-formulas.fx-conspect.ms-re27-formula .ms-re27-mini .re27-field{display:flex;flex-direction:column;align-items:stretch}
+#prep-formulas.fx-conspect.ms-re27-formula .ms-re27-mini .re27-field input.bz-q-input{width:100%;height:46px!important;min-height:44px!important;max-height:48px!important}
+.re27-notes .kon-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,242px),1fr));gap:10px}
+.re27-notes .re27-note-f{padding:10px 12px;border-left:2px solid var(--teal);background:var(--surface-2);border-radius:0 12px 12px 0;min-width:0;overflow-wrap:anywhere}
+.re27-notes .re27-note-f strong{display:block;color:var(--teal);font-size:14px;line-height:1.4;margin-bottom:4px}
+.re27-notes .re27-note-f .muted{font-size:13px;line-height:1.55;margin-top:5px}
+.re27-notes .kon-part ul{padding-inline-start:18px;line-height:1.6}
+.re27-notes .kon-part .rh-supp{max-width:100%;overflow-wrap:anywhere}
+.re27-notes .kon-part{min-width:0}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item .pilot-fx-handle{min-height:44px!important;height:44px!important;min-width:32px;top:3px}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item .msl10v8-name{min-height:32px;display:flex;align-items:center;padding-right:40px}
+#prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item[data-edge=left]:not(.is-expanded) .msl10v8-name{padding:0 0 0 40px}
+@media(max-width:600px){
+ #prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item[data-edge] .pilot-fx-handle{right:0!important;left:auto!important;width:44px;border-radius:12px}
+ #prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item[data-edge] .msl10v8-name{padding:0 50px 0 0!important}
+}
 </style></head>
   <body>
 <script>window.__msBootMotion?.()</script>
