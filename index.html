@@ -240,8 +240,8 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resume()});
  setInterval(probe,60000);
 })();</script>
-    <meta name="mirstudy-release" content="variants-1d33e974">
-    <meta name="mirstudy-revision" content="2026122406">
+    <meta name="mirstudy-release" content="variants-5e435b73">
+    <meta name="mirstudy-revision" content="2026122508">
     <meta name="mirstudy-release-note" content="ВсОШ · Подготовка к РЭ 2027: читабельное учебное оформление.">
     <script>window.__msTg = 1; /* отключить заглушку «только в Telegram» */</script>
 <!--watchdog--><script>
@@ -2323,8 +2323,11 @@ html:root .main .mg-hub{animation:none!important}
    prior=prior||!!sessionStorage.getItem('__telegram__initParams')||
      Object.keys(localStorage).some(k=>k.startsWith('econ|ms:')||k==='mir-re11-D11-02');
  }catch{}
- let file='index-1d33e974.js';
- if(!approved && prior && saved==='variants-a2b2519a'){
+ let file='index-5e435b73.js';
+ if(!approved && prior && saved==='variants-1d33e974'){
+   window.__msOffered={version:current,revision:Number(revision.content)};
+   meta.content=saved; revision.content='2026122406'; file='index-1d33e974.js';
+ }else if(!approved && prior && saved==='variants-a2b2519a'){
    window.__msOffered={version:current,revision:Number(revision.content)};
    meta.content=saved; revision.content='2026122401'; file='index-a2b2519a.js';
  }else if(!approved && prior && saved==='variants-30efb8e2'){
@@ -2413,7 +2416,7 @@ html:root .main .mg-hub{animation:none!important}
  }else{
    try{localStorage.setItem(prefix+'accepted',current)}catch{try{sessionStorage.setItem(prefix+'accepted',current)}catch{}}
  }
- if(file==='index-1d33e974.js'){
+ if(file==='index-5e435b73.js'){
   const load=(href,type)=>{
     const l=document.createElement('link');l.rel=type==='fetch'?'preload':'modulepreload';
     if(type==='fetch')l.as='fetch';l.crossOrigin='anonymous';l.href='./assets/'+href;document.head.append(l)
@@ -4426,15 +4429,15 @@ figure.ms-re27-plot>figcaption{margin:6px auto 0;color:var(--text-muted);font-si
 .re27-prose .lb-p.ms-intro-theory{margin:0;line-height:1.62;background:none;border:0;padding:0;text-wrap:pretty}
 .re27-prose .lb-p+.lb-p{margin-top:9px}
 .re27-prose .lb-p strong{font-weight:680}
-.re27-block .bz-card-head,.re27-set .bz-card-head{flex-wrap:wrap;row-gap:7px;min-width:0}
-.re27-set .bz-card-head .lvl,.re27-block .bz-card-head .lvl{white-space:normal;overflow-wrap:anywhere;letter-spacing:0;text-align:left;line-height:1.4;font:500 12px/1.45 var(--font);text-transform:none;color:var(--text-muted)}
-.re27-block .bz-card.ex .bz-card-head .ttl{flex:1 1 175px;line-height:1.4;min-width:0;text-wrap:balance}
-.re27-block :is(.ms-step,.ms-step-l,.ms-step-h,.why,.cond){overflow-wrap:anywhere;max-width:100%;min-width:0}
-.re27-block .ms-step-l{margin-top:2px;line-height:1.6}
-.re27-block .ms-step-l .re27-math{font-size:1.05em}
-.re27-block .bz-steps .why{line-height:1.5;margin-top:3px}
-.re27-block .bz-steps .ms-step-h{line-height:1.4}
-.re27-block .bz-steps .re27-frac{margin-block:4px}
+.re27-block:where(:not([data-re27-pilot])) .bz-card-head,.re27-set .bz-card-head{flex-wrap:wrap;row-gap:7px;min-width:0}
+.re27-set .bz-card-head .lvl,.re27-block:where(:not([data-re27-pilot])) .bz-card-head .lvl{white-space:normal;overflow-wrap:anywhere;letter-spacing:0;text-align:left;line-height:1.4;font:500 12px/1.45 var(--font);text-transform:none;color:var(--text-muted)}
+.re27-block:where(:not([data-re27-pilot])) .bz-card.ex .bz-card-head .ttl{flex:1 1 175px;line-height:1.4;min-width:0;text-wrap:balance}
+.re27-block:where(:not([data-re27-pilot])) :is(.ms-step,.ms-step-l,.ms-step-h,.why,.cond){overflow-wrap:anywhere;max-width:100%;min-width:0}
+.re27-block:where(:not([data-re27-pilot])) .ms-step-l{margin-top:2px;line-height:1.6}
+.re27-block:where(:not([data-re27-pilot])) .ms-step-l .re27-math{font-size:1.05em}
+.re27-block:where(:not([data-re27-pilot])) .bz-steps .why{line-height:1.5;margin-top:3px}
+.re27-block:where(:not([data-re27-pilot])) .bz-steps .ms-step-h{line-height:1.4}
+.re27-block:where(:not([data-re27-pilot])) .bz-steps .re27-frac{margin-block:4px}
 .re27-set{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .re27-set>.bz-card{margin:0}
 .re27-set>.re27-prompt>.bz-card-body{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
@@ -4506,9 +4509,9 @@ figure.ms-re27-plot>figcaption{margin:6px auto 0;color:var(--text-muted);font-si
 .re27-set .re27-prompt .bz-card-head>.tg{color:var(--text)!important;background:var(--surface)!important;border:1px solid var(--border)}
 .re27-set .bz-card-head .lvl{color:var(--text)}
 .re27-head ol .ms-re27-outline-link{line-height:1.5;min-height:30px}
-.re27-block>.bz-card>.bz-card-head{row-gap:7px;line-height:1.5}
-.re27-block .bz-card>.bz-card-body>p.muted{line-height:1.45}
-.re27-block .btn,.re27-set .btn,.re27-tests .btn{min-height:44px;white-space:normal;height:auto}
+.re27-block:where(:not([data-re27-pilot]))>.bz-card>.bz-card-head{row-gap:7px;line-height:1.5}
+.re27-block:where(:not([data-re27-pilot])) .bz-card>.bz-card-body>p.muted{line-height:1.45}
+.re27-block:where(:not([data-re27-pilot])) .btn,.re27-set .btn,.re27-tests .btn{min-height:44px;white-space:normal;height:auto}
 #prep-formulas.fx-conspect.ms-re27-formula .ms-re27-mini button.btn{min-height:44px;max-height:48px}
 #prep-formulas.fx-conspect.ms-re27-formula .ms-re27-mini .re27-field{display:flex;flex-direction:column;align-items:stretch}
 #prep-formulas.fx-conspect.ms-re27-formula .ms-re27-mini .re27-field input.bz-q-input{width:100%;height:46px!important;min-height:44px!important;max-height:48px!important}
@@ -4526,6 +4529,191 @@ figure.ms-re27-plot>figcaption{margin:6px auto 0;color:var(--text-muted);font-si
  #prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item[data-edge] .pilot-fx-handle{right:0!important;left:auto!important;width:44px;border-radius:12px}
  #prep-formulas.fx-conspect.ms-re27-formula .pilot-fx-item[data-edge] .msl10v8-name{padding:0 50px 0 0!important}
 }
+/* Pilot 0.7 · selected presentation rules, scoped to RE27 sample only */
+:where([data-re27-pilot]) .pilot-card summary{cursor:pointer;list-style:none}
+:where([data-re27-pilot]) .pilot-card summary h3{margin:8px 0}
+:where([data-re27-pilot]) .pilot-card p{margin:10px 0 0}
+:where([data-re27-pilot]) .pilot-feedback{margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--border)}
+:where([data-re27-pilot]) .pilot-feedback.ok{background:var(--sage-soft);color:var(--teal)}
+:where([data-re27-pilot]) .pilot-feedback.bad{background:color-mix(in srgb,#d55 10%,var(--surface))}
+:where([data-re27-pilot]) .pilot-quiz .cond p{margin:0}
+:where([data-re27-pilot]) .pilot-quiz .bz-q-input{max-width:100%;width:100%}
+:where([data-re27-pilot]) .pilot-quiz .bz-q-input:focus{outline:2px solid var(--teal);outline-offset:1px}
+:where([data-re27-pilot]) .pilot-quiz .bz-q-actions{display:flex;gap:8px}
+:where([data-re27-pilot]) .pilot-quiz .pilot-check{margin-top:4px}
+:where([data-re27-pilot]) :is(#final-questions,[data-final-questions]) .pilot-quiz>.bz-card-body>.bz-q-actions{display:none!important}
+:is(#pilot-final,[data-re27-pilot="final"]>.bz-final),#formula-sheet:where([data-re27-pilot]){scroll-margin-top:80px}
+:where([data-re27-pilot]) .pilot-card .tg{display:block}
+@media(max-width:480px){:where([data-re27-pilot]) .pilot-quiz .bz-q-input{font-size:16px}
+}
+#formula-sheet:where([data-re27-pilot]){padding-inline:16px!important}
+#formula-sheet:where([data-re27-pilot])>.pilot-formula-head{display:flex;align-items:center;gap:12px;padding:13px 0!important;list-style:none!important;min-width:0}
+#formula-sheet:where([data-re27-pilot])>.pilot-formula-head::marker{content:""}
+#formula-sheet:where([data-re27-pilot])>.pilot-formula-head::-webkit-details-marker{display:none}
+#formula-sheet:where([data-re27-pilot]) .pilot-formula-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:var(--teal-soft);color:var(--teal);font:700 19px/1 var(--mono);border:1px solid color-mix(in srgb,var(--teal) 25%,var(--border))}
+#formula-sheet:where([data-re27-pilot]) .pilot-formula-title{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+#formula-sheet:where([data-re27-pilot]) .pilot-formula-title strong{font-size:15px;line-height:1.35;color:var(--text)}
+#formula-sheet:where([data-re27-pilot]) .pilot-formula-title small{font-size:12px;line-height:1.35;color:var(--muted);font-weight:500;overflow-wrap:anywhere}
+#formula-sheet:where([data-re27-pilot]) .pilot-formula-chevron{flex:none;color:var(--teal);transition:transform .18s ease}
+#formula-sheet:where([data-re27-pilot])[open] .pilot-formula-chevron{transform:rotate(180deg)}
+#formula-sheet:where([data-re27-pilot])[open]>.pilot-formula-head{border-bottom:1px solid var(--border)}
+#formula-sheet:where([data-re27-pilot])>.pilot-formula-head:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
+#formula-sheet:where([data-re27-pilot]) .pilot-formula-sheet{padding:10px 0 14px!important;border:0!important;box-shadow:none!important;background:transparent!important}
+:where([data-re27-pilot]) .pilot-quiz .ml-head{display:flex!important;flex-wrap:wrap!important;gap:6px 12px;align-items:flex-start;min-width:0}
+:where([data-re27-pilot]) .pilot-quiz .ml-ident{display:flex;flex-flow:row wrap;gap:5px 12px;min-width:0;max-width:100%;width:100%;align-items:center}
+:where([data-re27-pilot]) .pilot-quiz .ml-ident>.tg,:where([data-re27-pilot]) .pilot-quiz .ml-ident>.lvl{position:static!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;line-height:1.35}
+:where([data-re27-pilot]) .pilot-quiz .ml-ident>.tg{flex:0 0 auto}
+:where([data-re27-pilot]) .pilot-quiz .ml-ident>.lvl{flex:1 1 120px}
+:where([data-re27-pilot]) .pilot-repair{border-bottom:1px solid var(--border);padding:12px 0;overflow-wrap:anywhere}
+:where([data-re27-pilot]) .pilot-repair:last-child{border-bottom:0}
+:where([data-re27-pilot]) .pilot-repair p{margin:6px 0}
+:where([data-re27-pilot]) .pilot-repair .row{flex-wrap:wrap;gap:6px}
+:where([data-re27-pilot]) .pilot-repair .btn{white-space:normal;height:auto}
+@media(max-width:480px){:where([data-re27-pilot]) .pilot-quiz .ml-ident{flex-direction:column;align-items:flex-start;gap:4px}
+:where([data-re27-pilot]) .pilot-quiz .ml-ident>.lvl{flex:auto;min-width:0}
+}
+#formula-sheet:where([data-re27-pilot]).fx-conspect{--fx-accent:var(--teal);border-left:3px solid var(--fx-accent)!important;background:var(--surface)!important}
+#formula-sheet:where([data-re27-pilot]) .msl10v8-item{border:1px solid var(--border);border-left:3px solid var(--pilot-accent);background:var(--surface-2);border-radius:12px;padding:12px;min-width:0}
+#formula-sheet:where([data-re27-pilot]) .msl10v8-name{color:var(--pilot-accent)}
+#formula-sheet:where([data-re27-pilot]) .msl10v8-grid{gap:10px}
+#formula-sheet:where([data-re27-pilot]) .msl10v8-note{color:var(--text-muted)}
+#formula-sheet:where([data-re27-pilot]) .msl10v8-formula{padding:0 0 12px!important;background:transparent!important;border:0!important}
+#formula-sheet:where([data-re27-pilot]) .pilot-formula-icon{background:var(--teal-soft);color:var(--teal)}
+:is(#pilot-final,[data-re27-pilot="final"]>.bz-final) .pilot-quiz{--k:var(--amber);--kb:var(--amber-soft)}
+:is(#pilot-final,[data-re27-pilot="final"]>.bz-final) .bz-card-head{background:var(--amber-soft)!important}
+:is(#pilot-final,[data-re27-pilot="final"]>.bz-final) .bz-card-head .tg{background:var(--amber)!important;color:var(--text)!important}
+[data-theme="dark"] :is(#pilot-final,[data-re27-pilot="final"]>.bz-final) .bz-card-head .tg{color:var(--cta-text)!important}
+:is(#pilot-final,[data-re27-pilot="final"]>.bz-final) .pilot-final-result{display:flex;flex-direction:column;margin-top:12px}
+:is(#pilot-final,[data-re27-pilot="final"]>.bz-final) :is(#final-questions,[data-final-questions]) .pilot-quiz{margin-top:12px}
+:is(#pilot-final,[data-re27-pilot="final"]>.bz-final) .pilot-final-result .jm-actions{display:flex;flex-wrap:wrap}
+:is(#pilot-final,[data-re27-pilot="final"]>.bz-final) .pilot-final-result p{margin:0}
+:where([data-re27-pilot]) .pilot-repair .pilot-repair-status{font-weight:700;color:var(--rust)}
+:where([data-re27-pilot]) .pilot-repair .pilot-repair-status.done{color:var(--teal)}
+:where([data-re27-pilot]) .pilot-repair .pilot-repair-history{font-size:12px;color:var(--text-muted)}
+@media(max-width:480px){#formula-sheet:where([data-re27-pilot]).fx-conspect{padding-inline:13px!important}
+}
+#formula-sheet:where([data-re27-pilot]) .pilot-formula-sheet .msl10v8-grid{position:relative}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item{position:relative;min-width:0;transform-origin:top left;isolation:isolate}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item .msl10v8-name{padding-right:14px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-handle{position:absolute;z-index:2;right:0;top:9px;translate:0 0;width:19px;height:30px;padding:0;border:1px solid color-mix(in srgb,var(--pilot-accent) 30%,var(--border));border-right:0;border-radius:12px 0 0 12px;color:var(--pilot-accent);background:color-mix(in srgb,var(--surface) 85%,var(--pilot-accent));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 90%,transparent);display:grid;place-items:center;cursor:ew-resize;touch-action:pan-y;transition:background .18s,box-shadow .18s,transform .18s}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item[data-edge="left"]:not(.is-expanded) .msl10v8-name{padding-left:12px;padding-right:0}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item[data-edge="left"] .pilot-fx-handle{left:0;right:auto;border-radius:0 12px 12px 0;border-right:1px solid var(--border);border-left:0}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-handle:hover,#formula-sheet:where([data-re27-pilot]) .pilot-fx-handle:focus-visible{background:color-mix(in srgb,var(--surface) 70%,var(--pilot-accent));outline:2px solid var(--pilot-accent);outline-offset:2px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item.is-dragging:not(.is-expanded){z-index:3}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item.is-dragging:not(.is-expanded)::after{content:"";position:absolute;pointer-events:none;left:100%;top:0;bottom:0;width:var(--fx-stretch,0px);border:1px solid color-mix(in srgb,var(--pilot-accent) 42%,var(--border));border-left:0;border-radius:0 12px 12px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--surface-2) 85%,transparent),color-mix(in srgb,var(--surface) 72%,var(--pilot-accent)));backdrop-filter:blur(8px);z-index:1;box-shadow:0 4px 14px color-mix(in srgb,var(--pilot-accent) 12%,transparent)}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item.is-dragging[data-edge="left"]:not(.is-expanded)::after{right:100%;left:auto;border-left:1px solid var(--border);border-right:0;border-radius:12px 0 0 12px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item.is-dragging .pilot-fx-handle{transform:translateX(var(--fx-drag,0px));transition:none;box-shadow:0 4px 16px color-mix(in srgb,var(--pilot-accent) 30%,transparent)}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item.is-expanded{grid-column:1/-1}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item.is-expanded .pilot-fx-handle{top:12px;right:8px;left:auto;translate:0 0;width:32px;height:32px;border:1px solid var(--border);border-radius:11px;cursor:pointer}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item.is-expanded .msl10v8-name{padding-right:36px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail{margin-top:12px;border-top:1px solid var(--border);padding-top:12px;display:grid;gap:12px;font-size:14px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail[hidden]{display:none!important}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail p{margin:0}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .pilot-fx-markers{display:flex;flex-wrap:wrap;gap:6px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .pilot-fx-markers b{padding:3px 7px;border-radius:7px;background:var(--pilot-tint);color:var(--pilot-accent);font-size:12px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .bz-card{margin:0;min-width:0}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .bz-card-body{display:grid;gap:8px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .msl10v8-line{font-size:17px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .pilot-fx-checkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail input{min-width:0;flex:1 1 120px;font-size:16px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .pilot-fx-result{color:var(--text-muted)}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .pilot-fx-result.ok{color:var(--teal)}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .pilot-fx-result.bad{color:var(--rust)}
+@media (max-width:480px){#formula-sheet:where([data-re27-pilot]) .pilot-fx-item .pilot-fx-handle{right:7px;top:9px;left:auto;translate:0 0;width:30px;height:30px;border:1px solid var(--border);border-radius:10px;cursor:pointer}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-item .msl10v8-name{padding-right:32px;padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){#formula-sheet:where([data-re27-pilot]) .pilot-fx-handle,#formula-sheet:where([data-re27-pilot]) .pilot-formula-chevron{transition:none!important}
+}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail{gap:8px;margin-top:9px;padding-top:9px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .pilot-fx-use b{color:var(--pilot-accent);font-weight:700}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .pilot-fx-terms{font-size:13px;color:var(--text-muted)}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .bz-card-body{gap:6px;padding:10px 12px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .bz-card-head{padding:9px 12px}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .bz-steps{gap:5px;margin:0}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .bz-check-note{margin:0}
+#formula-sheet:where([data-re27-pilot]) .pilot-fx-detail .pilot-fx-result:empty{display:none}
+:where([data-re27-pilot]) #review-list{display:grid;gap:12px}
+:where([data-re27-pilot]) #review-list .pilot-repair.bz-card{padding:0;border-bottom:1px solid var(--border)}
+:where([data-re27-pilot]) #review-list .pilot-repair .bz-card-head{background:var(--teal-soft)}
+:where([data-re27-pilot]) .pilot-extra-repair.bz-card{margin-top:10px;overflow:hidden}
+:where([data-re27-pilot]) .pilot-extra-repair .bz-card-head{background:var(--teal-soft)!important}
+:where([data-re27-pilot]) .pilot-extra-repair .bz-card-head .tg{color:var(--cta-text)!important;background:var(--teal)!important}
+:where([data-re27-pilot]) .pilot-extra-repair .bz-card-body{display:grid;gap:8px}
+:where([data-re27-pilot]) .pilot-extra-repair .pilot-analog-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+:where([data-re27-pilot]) .pilot-extra-repair input{flex:1 1 120px;min-width:0;font-size:16px}
+:where([data-re27-pilot]) .pilot-extra-repair .pilot-repair-status{font-weight:700;color:var(--rust)}
+:where([data-re27-pilot]) .pilot-extra-repair .pilot-repair-status.done{color:var(--teal)}
+:where([data-re27-pilot]) .pilot-extra-repair .pilot-analog-result:empty{display:none}
+:is(#pilot-final,[data-re27-pilot="final"]>.bz-final) .pilot-final-result{scroll-margin-top:100px}
+:is(#pilot-final,[data-re27-pilot="final"]>.bz-final) .pilot-final-result .jm-actions button{width:100%;min-height:44px}
+:where([data-re27-pilot]) .pilot-extra-repair .pilot-analog-result{overflow-wrap:anywhere}
+[data-re27-pilot] [hidden]{display:none!important}
+:where([data-re27-pilot]) :is(.bz-card,.bz-card-body,.bz-card-head,.cond,.pilot-feedback,.re27-field,.msl10v8-item,.msl10v8-equations,.bz-final,.bz-final-stats,.jm-actions,.bz-q-actions){min-width:0;max-width:100%;overflow-wrap:anywhere}
+:where([data-re27-pilot]) .bz-q-actions{flex-wrap:wrap}
+:where([data-re27-pilot]) .re27-skip{white-space:normal}
+:where([data-re27-pilot]) .bz-card.ex.ms-pilot-example .bz-answer{background:var(--sage-soft);border-color:color-mix(in srgb,var(--sage) 45%,transparent)}
+:where([data-re27-pilot]) .pilot-quiz .cond p{white-space:pre-line}
+:where([data-re27-pilot]) .bz-final [data-final-questions]{display:grid;gap:14px;min-width:0}
+:where([data-re27-pilot]) .pilot-feedback .bz-card-body{min-width:0}
+:where([data-re27-pilot]) .bz-card .btn{white-space:normal;max-width:100%;height:auto}
+:where([data-re27-pilot]) .msl10v8-line{overflow-wrap:anywhere}
+:where([data-re27-pilot]) .msl10v8-grid{min-width:0}
+:where([data-re27-pilot]) .msl10v8-name:after{content:none}
+:where([data-re27-pilot]) .msl10v8-equations{max-width:100%}
+:where([data-re27-pilot]) .re27-math{overflow-wrap:anywhere}
+:where([data-re27-pilot]) .bz-sub h2{overflow-wrap:anywhere}
+@media(min-width:481px){[data-re27-pilot] .re27-field>input.bz-q-input{font-size:14.5px}}
+[data-re27-pilot] .pilot-quiz .bz-q-actions:has(.re27-skip){display:flex!important}
+[data-re27-pilot] .pilot-quiz .re27-skip{font-size:12px}
+[data-re27-pilot] .pilot-extra-repair input[type=checkbox]{width:15px;height:15px;padding:0}
+[data-re27-pilot] .bz-card-body :is(.pilot-feedback,.re27-field):not([hidden]){overflow-wrap:anywhere}
+
+.re27-table:focus-visible,.re27-block[tabindex="-1"]:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#formula-sheet[data-re27-pilot] .pilot-fx-detail .bz-answer{background:var(--sage-soft);border-color:color-mix(in srgb,var(--sage) 45%,transparent)}
+#formula-sheet[data-re27-pilot] .pilot-fx-handle::before{content:"";position:absolute;width:44px;height:44px;top:50%;right:0;transform:translateY(-50%)}
+#formula-sheet[data-re27-pilot] [data-edge=left] .pilot-fx-handle::before{left:0;right:auto}
+[data-re27-pilot] .pilot-extra-repair input[type=checkbox]{flex:0 0 15px}
+[data-re27-pilot] .re27-field>.re27-skip{white-space:nowrap;overflow-wrap:normal}
+.lesson-div:is([data-re27-pilot=cards],[data-re27-pilot=notes]){display:flex;flex-direction:column;gap:14px}
+.re27-practice>.row{overflow-wrap:anywhere;min-width:0}
+
+/* RE27 native review: keep the module-specific card layout out of pilot quizzes. */
+[data-stage-layout="pilot"] {display:flex;flex-direction:column;gap:14px}
+.bz-card.pilot-quiz > .bz-card-head.ml-head {
+  display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 12px;
+  padding:9px 14px;line-height:1.5;
+}
+.bz-card.pilot-quiz > .ml-head > .ml-ident {
+  min-height:0;align-content:normal;grid-area:auto;
+}
+.bz-card.pilot-quiz > .ml-head > .ml-ident > .tg {
+  font-size:10.5px;line-height:1.35;letter-spacing:.06em;
+  padding:5px 8px;flex:0 0 auto;
+}
+.bz-card.pilot-quiz .pilot-feedback > strong ~ p {margin:6px 0 0}
+.msl10v8-line .re27-math .re27-frac:not(:is(.re27-frac,sub,sup) .re27-frac) {
+  font-size:1em;line-height:1.2;margin:2px 3px;
+}
+.msl10v8-line .re27-math .re27-frac:not(:is(.re27-frac,sub,sup) .re27-frac)>span {
+  padding:2px 5px;
+}
+.bz-card.pilot-quiz .pilot-feedback > p + button {margin-top:6px}
+[data-stage-layout="pilot"] .msl10v8-formula :is(.msl10v8-item,.msl10v8-equations,.msl10v8-name){overflow-wrap:break-word}
+.msl10v8-line .re27-math .re27-frac:not(:is(.re27-frac,sub,sup) .re27-frac)>span {overflow-wrap:anywhere}
+.msl10v8-line .re27-frac:not(:is(.re27-frac,sub,sup) .re27-frac)>span>:is(.re27-atom,.re27-sign){line-height:1.2}
+</style><style>/* Numerators wrap between terms. The bar spans the full width of every line. */
+[data-re27-pilot="references"] .msl10v8-line .re27-math .re27-frac {max-width:calc(100% - 6px);min-width:0}
+[data-re27-pilot="references"] .msl10v8-line .re27-math .re27-frac>span {white-space:normal;min-width:0}
+@media (max-width:360px) {
+ [data-re27-pilot="references"].rh-supp,[data-re27-pilot="references"] > .rh-supp{padding-inline:5px}
+ [data-re27-pilot="references"] .lb-box.ec-fx {padding-inline:7px}
+}
+[data-stage-layout="pilot"] .re27-field {min-width:0}
+[data-stage-layout="pilot"] :is([data-transfer],[data-archive]) {min-width:0;overflow-wrap:anywhere}
+/* Wide comparison tables keep whole numbers and words, with keyboard scrolling inside the region. */
+.re27-table.re27-wide table :is(td,th){word-break:normal;overflow-wrap:normal}
+.re27-table.re27-wide :is(td,th) :is(span,i,b){overflow-wrap:normal;word-break:normal}
+.re27-table.re27-wide:has(tbody tr:nth-child(2)) table{min-inline-size:26.125rem}
 </style></head>
   <body>
 <script>window.__msBootMotion?.()</script>
